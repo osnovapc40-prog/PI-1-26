@@ -4,926 +4,610 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYANOKOJI | Personal Universe</title>
-
+<title>AYANOKOJI — Gaming Platform</title>
 <style>
-:root {
-    --bg: #08080c;
-    --panel: #111118;
-    --purple: #a855f7;
-    --light: #d8b4fe;
-    --text: #eeeeF5;
-    --muted: #9999aa;
+:root{
+  --bg:#08080c;
+  --panel:#111118;
+  --panel2:#171722;
+  --purple:#a855f7;
+  --light:#d8b4fe;
+  --text:#eeeeF5;
+  --muted:#9999aa;
+  --green:#4ade80;
+  --border:#292337;
 }
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
+button,input{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent }
+header{
+  position:sticky;top:0;z-index:100;
+  background:#09090eee;backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
 }
-
-button, input, textarea { font-family: inherit; }
-button { cursor: pointer; }
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-      radial-gradient(circle at 15% 15%, #51108033, transparent 35%),
-      radial-gradient(circle at 85% 70%, #24207833, transparent 40%),
-      #08080c;
+.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--light)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{
+  color:var(--muted);text-decoration:none;padding:9px 12px;
+  border-radius:8px;font-size:13px;
 }
-
-#particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    overflow: hidden;
+nav a:hover{background:#21152e;color:white}
+button,.btn{
+  border:0;border-radius:9px;padding:11px 16px;
+  background:linear-gradient(120deg,#9333ea,#6d28d9);
+  color:white;cursor:pointer;text-decoration:none;
+  display:inline-block;font-weight:bold;
 }
-
-.particle {
-    position: absolute;
-    bottom: -30px;
-    color: #a855f7;
-    opacity: .25;
-    animation: rise linear infinite;
+button:hover,.btn:hover{filter:brightness(1.2)}
+button.secondary,.secondary{
+  background:#24202e;border:1px solid #40314f;
 }
-
-@keyframes rise {
-    from { transform: translateY(0) rotate(0); opacity: 0; }
-    20% { opacity: .3; }
-    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1200px;margin:auto;padding:25px 18px 60px}
+section{margin:35px 0;scroll-margin-top:100px}
+.hero{
+  padding:55px 25px;text-align:center;border:1px solid #38234d;
+  border-radius:20px;
+  background:radial-gradient(ellipse at top,#32134d 0%,#11101a 50%,#08080c 100%);
 }
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(8,8,12,.95);
-    border-bottom: 1px solid #a855f755;
-    padding: 17px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px;letter-spacing:5px}
+.hero h1 span{color:var(--light)}
+.hero p{color:var(--muted);line-height:1.7}
+.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+h2{font-size:25px;margin-bottom:18px}
+h2 span{color:var(--light)}
+.muted{color:var(--muted)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
 }
-
-.logo {
-    color: var(--light);
-    font-size: 26px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-shadow: 0 0 15px var(--purple);
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:20px;border-radius:15px;
 }
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 19px;
+.card:hover{border-color:var(--purple);box-shadow:0 0 18px #a855f722}
+.game-card{position:relative;min-height:210px}
+.game-card .emoji{font-size:37px;margin-bottom:12px}
+.game-card h3{margin:5px 0 9px}
+.game-card p{font-size:13px;line-height:1.6;color:var(--muted)}
+.tag{
+  display:inline-block;font-size:10px;color:var(--light);
+  border:1px solid #7540a0;padding:5px 8px;border-radius:20px;
+  margin:5px 0 12px;
 }
-
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    font-size: 14px;
-    transition: .3s;
+.favorite{
+  position:absolute;right:12px;top:12px;padding:5px 9px;
+  background:#24202e;color:#f0abfc;font-size:19px;
 }
-
-nav a:hover { color: var(--light); }
-
-.hero {
-    min-height: 570px;
-    padding: 100px 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    background:
-      linear-gradient(90deg, #08080cf5, #08080c88, #08080cf5),
-      radial-gradient(ellipse at center, #46106b77, transparent 65%);
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;margin:15px 0;
 }
-
-.hero::before {
-    content: "綾小路";
-    position: absolute;
-    font-size: clamp(100px, 25vw, 250px);
-    font-weight: bold;
-    color: #a855f7;
-    opacity: .045;
-    pointer-events: none;
+.stat{
+  padding:17px;background:var(--panel2);border:1px solid var(--border);
+  border-radius:12px;text-align:center;
 }
-
-.hero h1 {
-    position: relative;
-    font-size: clamp(42px, 8vw, 85px);
-    letter-spacing: 8px;
-    color: white;
-    text-shadow: 0 0 15px #9333ea, 0 0 40px #9333ea;
+.stat strong{display:block;font-size:25px;color:var(--light);margin-bottom:5px}
+.stat small{color:var(--muted)}
+.profile-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.avatar{
+  width:75px;height:75px;border-radius:50%;display:grid;
+  place-items:center;background:#29143c;border:2px solid var(--purple);
+  font-size:37px;
 }
-
-.hero .subtitle {
-    color: var(--light);
-    letter-spacing: 5px;
-    margin: 20px 0;
-    font-size: 14px;
+.progress{
+  width:100%;height:12px;background:#292433;border-radius:20px;overflow:hidden;
+  margin:10px 0;
 }
-
-.hero p {
-    color: #bbb;
-    max-width: 650px;
-    line-height: 1.8;
-    margin-bottom: 28px;
+.progress-bar{
+  height:100%;width:0;background:linear-gradient(90deg,#9333ea,#d8b4fe);
+  transition:width .3s;
 }
-
-.btn {
-    border: 1px solid var(--purple);
-    background: #811bc344;
-    color: white;
-    padding: 13px 27px;
-    border-radius: 5px;
-    text-decoration: none;
-    display: inline-block;
-    transition: .3s;
+.task,.achievement,.shop-item{
+  background:var(--panel2);border:1px solid var(--border);
+  padding:15px;border-radius:12px;margin:10px 0;
 }
-
-.btn:hover {
-    background: var(--purple);
-    box-shadow: 0 0 25px var(--purple);
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.task.done{border-color:#287c4b}
+.task p,.achievement p,.shop-item p{color:var(--muted);font-size:13px}
+.achievement.locked{opacity:.5}
+.shop-item{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.shop-icon{font-size:32px}
+.shop-item .shop-info{flex:1;min-width:140px}
+input{
+  background:#09090f;border:1px solid #453354;color:white;
+  padding:11px;border-radius:8px;max-width:100%;
 }
-
-.clock {
-    margin-top: 30px;
-    color: var(--light);
-    font-size: 18px;
-    letter-spacing: 2px;
+input:focus{outline:1px solid var(--purple)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--light)}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--border)}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+.hidden{display:none!important}
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#261436;border:1px solid var(--purple);color:white;
+  padding:13px 20px;border-radius:12px;z-index:999;
+  display:none;box-shadow:0 0 20px #a855f744;
 }
-
-.clock small {
-    display: block;
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.container {
-    width: 88%;
-    max-width: 1150px;
-    margin: auto;
-}
-
-section.content { padding: 65px 0; }
-
-.section-title {
-    font-size: 30px;
-    color: var(--light);
-    margin-bottom: 30px;
-    text-align: center;
-    text-shadow: 0 0 12px #9333ea88;
-}
-
-.panel {
-    background: linear-gradient(145deg, #17131f, #101017);
-    border: 1px solid #7738a955;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-}
-
-.panel h3 {
-    color: var(--light);
-    margin-bottom: 15px;
-}
-
-input, textarea {
-    background: #08080f;
-    color: white;
-    border: 1px solid #49305e;
-    border-radius: 6px;
-    padding: 12px;
-    width: 100%;
-    margin: 7px 0;
-    outline: none;
-}
-
-input:focus, textarea:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 10px #9333ea55;
-}
-
-textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.action {
-    background: #7022ad;
-    color: white;
-    border: 1px solid #a855f7;
-    padding: 11px 18px;
-    border-radius: 6px;
-    margin-top: 8px;
-    transition: .3s;
-}
-
-.action:hover {
-    background: #9333ea;
-    box-shadow: 0 0 15px #9333ea77;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.game-card {
-    background: #14131d;
-    border: 1px solid #583477;
-    border-radius: 12px;
-    padding: 25px;
-    transition: .3s;
-    position: relative;
-}
-
-.game-card:hover {
-    transform: translateY(-7px);
-    border-color: var(--purple);
-    box-shadow: 0 0 22px #9333ea55;
-}
-
-.game-card .emoji {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.game-card h3 {
-    color: var(--light);
-    margin-bottom: 10px;
-}
-
-.game-card p {
-    color: #aaa;
-    line-height: 1.6;
-    font-size: 14px;
-    min-height: 45px;
-}
-
-.favorite {
-    float: right;
-    background: none;
-    border: none;
-    color: #999;
-    font-size: 23px;
-}
-
-.favorite.active { color: #ff4c9a; }
-
-.tag {
-    display: inline-block;
-    color: var(--light);
-    border: 1px solid #713e94;
-    border-radius: 20px;
-    padding: 5px 10px;
-    font-size: 11px;
-    margin-top: 12px;
-}
-
-.game-card .btn {
-    margin-top: 15px;
-}
-
-.profile-info {
-    color: var(--muted);
-    line-height: 2;
-}
-
-.profile-info strong { color: white; }
-
-.gallery-item {
-    min-height: 150px;
-    border-radius: 10px;
-    border: 1px solid #693d85;
-    background: radial-gradient(circle, #532078, #11111a 70%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-}
-
-.gallery-item span { font-size: 40px; }
-
-.gallery-item button {
-    position: absolute;
-    right: 8px;
-    top: 8px;
-}
-
-.chat-messages {
-    background: #08080f;
-    border: 1px solid #49305e;
-    border-radius: 8px;
-    padding: 15px;
-    min-height: 120px;
-    max-height: 300px;
-    overflow-y: auto;
-    margin-bottom: 12px;
-}
-
-.message {
-    padding: 10px;
-    border-bottom: 1px solid #28202f;
-    overflow-wrap: anywhere;
-}
-
-.message strong { color: var(--light); }
-.message small { color: #777; margin-left: 8px; }
-
-.player-status {
-    color: #a8e5b2;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-.empty {
-    color: #888;
-    text-align: center;
-    padding: 20px;
-}
-
-footer {
-    padding: 30px 15px;
-    text-align: center;
-    color: #777;
-    border-top: 1px solid #703b9955;
-    line-height: 2;
-}
-
-footer strong { color: var(--light); }
-
-#searchResults {
-    margin-top: 15px;
-    color: var(--muted);
-}
-
-.hidden { display: none !important; }
-
-@media(max-width: 650px) {
-    header { justify-content: center; }
-    .logo { font-size: 22px; }
-    nav { justify-content: center; gap: 13px; }
-    nav a { font-size: 12px; }
-    .hero { min-height: 480px; padding: 65px 15px; }
-    .hero h1 { letter-spacing: 3px; }
-    .container { width: 92%; }
-    section.content { padding: 45px 0; }
-    .section-title { font-size: 25px; }
+@media(max-width:600px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  nav a{padding:8px;font-size:12px}
+  .hero{padding:38px 15px}
+  .task{align-items:flex-start}
 }
 </style>
 </head>
-
 <body>
 
-<div id="particles"></div>
-
 <header>
-    <div class="logo">AYANOKOJI</div>
-    <nav>
-        <a href="#home">Главная</a>
-        <a href="#profile">Профиль</a>
-        <a href="#games">Игры</a>
-        <a href="#music">Музыка</a>
-        <a href="#gallery">Галерея</a>
-        <a href="#chat">Чат</a>
-    </nav>
+  <div class="logo">AYANOKOJI</div>
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#games">Игры</a>
+    <a href="#profile">Профиль</a>
+    <a href="#tasks">Задания</a>
+    <a href="#shop">Магазин</a>
+    <a href="#leaders">Рейтинг</a>
+  </nav>
+  <button class="secondary" onclick="toggleFullscreen()">⛶ На весь экран</button>
 </header>
 
-<!-- ГЛАВНАЯ -->
-
-<section class="hero" id="home">
-    <h1>AYANOKOJI</h1>
-    <div class="subtitle">BEHIND EVERY MOVE IS A PLAN</div>
-
-    <p>
-        Добро пожаловать в мою вселенную.
-        Игры, аниме, музыка и технологии.
-        Здесь разум всегда сильнее силы.
-    </p>
-
-    <a href="#games" class="btn">ВОЙТИ В МИР</a>
-
-    <div class="clock">
-        <span id="time">00:00:00</span>
-        <small id="date">Загрузка даты...</small>
-    </div>
+<main>
+<section id="home" class="hero">
+  <h1>WELCOME TO <span>AYANOKOJI</span></h1>
+  <p>Твоя игровая платформа. Играй, зарабатывай опыт, открывай достижения и поднимайся в рейтинге.</p>
+  <div class="hero-actions">
+    <a href="#games" class="btn">ИГРАТЬ</a>
+    <a href="#profile" class="btn secondary">МОЙ ПРОФИЛЬ</a>
+  </div>
 </section>
 
-<!-- ПРОФИЛЬ -->
-
-<section class="content" id="profile">
-<div class="container">
-    <h2 class="section-title">♟ МОЙ ПРОФИЛЬ</h2>
-
-    <div class="panel">
-        <h3>Личные данные</h3>
-
-        <input id="username" placeholder="Твоё имя">
-        <input id="nickname" placeholder="Твой никнейм">
-
-        <button class="action" onclick="saveProfile()">
-            Сохранить профиль
-        </button>
-
-        <div class="profile-info" style="margin-top:20px">
-            <p>Имя: <strong id="showName">Не указано</strong></p>
-            <p>Никнейм: <strong id="showNick">Не указан</strong></p>
-            <p>Статус: <strong>Стратег</strong></p>
-        </div>
-    </div>
-</div>
+<section>
+  <h2>Твоя <span>статистика</span></h2>
+  <div class="stats">
+    <div class="stat"><strong id="topLevel">1</strong><small>Уровень</small></div>
+    <div class="stat"><strong id="topXP">0</strong><small>Опыт XP</small></div>
+    <div class="stat"><strong id="topCoins">100</strong><small>Монеты</small></div>
+    <div class="stat"><strong id="topAchievements">0</strong><small>Достижения</small></div>
+  </div>
 </section>
 
-<!-- ПОИСК И ИГРЫ -->
-
-<section class="content" id="games">
-<div class="container">
-
-    <h2 class="section-title">🎮 ИГРОВАЯ КОЛЛЕКЦИЯ</h2>
-
-    <div class="panel">
-        <h3>🔎 Поиск игр</h3>
-        <input
-            id="search"
-            placeholder="Например Minecraft..."
-            oninput="searchGames()"
-        >
-        <div id="searchResults"></div>
+<section id="games">
+  <h2>Игровая <span>библиотека</span></h2>
+  <div class="row" style="margin-bottom:15px">
+    <input id="gameSearch" placeholder="Найти игру..." oninput="searchGames()">
+  </div>
+  <div class="grid" id="gameGrid">
+    <div class="card game-card" data-name="counter strike 2 cs2">
+      <button class="favorite" onclick="toggleFavorite('cs2',this)">♡</button>
+      <div class="emoji">🔫</div><h3>Counter-Strike 2</h3>
+      <p>Тактические сражения и командная игра.</p>
+      <span class="tag">ACTION</span><br>
+      <a href="game.html?game=cs2" class="btn">ИГРАТЬ</a>
     </div>
-
-    <div class="grid" id="gameGrid">
-
-        <div class="game-card" data-name="counter strike 2 cs2">
-            <button class="favorite" onclick="toggleFavorite('cs2',this)">♡</button>
-            <div class="emoji">🎯</div>
-            <h3>Counter-Strike 2</h3>
-            <p>Тактические сражения, командная работа и стратегия.</p>
-            <span class="tag">SHOOTER</span>
-        </div>
-
-        <div class="game-card" data-name="minecraft майнкрафт">
-            <button class="favorite" onclick="toggleFavorite('minecraft',this)">♡</button>
-            <div class="emoji">⛏️</div>
-            <h3>Minecraft</h3>
-            <p>Создавай собственные миры и исследуй бесконечность.</p>
-            <span class="tag">SANDBOX</span>
-        </div>
-
-        <div class="game-card" data-name="gta 5 gta v">
-            <button class="favorite" onclick="toggleFavorite('gta',this)">♡</button>
-            <div class="emoji">🚗</div>
-            <h3>GTA V</h3>
-            <p>Большой открытый мир, машины и приключения.</p>
-            <span class="tag">ACTION</span>
-        </div>
-
-        <div class="game-card" data-name="dota 2">
-            <button class="favorite" onclick="toggleFavorite('dota',this)">♡</button>
-            <div class="emoji">⚔️</div>
-            <h3>Dota 2</h3>
-            <p>Выбирай героев и побеждай в командных битвах.</p>
-            <span class="tag">MOBA</span>
-        </div>
-
-        <div class="game-card" data-name="valorant валорант">
-            <button class="favorite" onclick="toggleFavorite('valorant',this)">♡</button>
-            <div class="emoji">🔫</div>
-            <h3>Valorant</h3>
-            <p>Тактический шутер с уникальными способностями.</p>
-            <span class="tag">SHOOTER</span>
-        </div>
-
-        <div class="game-card" data-name="genshin impact геншин">
-            <button class="favorite" onclick="toggleFavorite('genshin',this)">♡</button>
-            <div class="emoji">🌌</div>
-            <h3>Genshin Impact</h3>
-            <p>Открытый фантастический мир и путешествия.</p>
-            <span class="tag">RPG</span>
-        </div>
-
-        <!-- AYANOKOJI CHESS -->
-
-        <div class="game-card" data-name="ayanokouji chess шахматы">
-            <button class="favorite" onclick="toggleFavorite('chess',this)">♡</button>
-            <div class="emoji">♟️</div>
-            <h3>AYANOKOJI CHESS</h3>
-            <p>Сразись с искусственным интеллектом. Выбирай сложность и докажи своё мастерство.</p>
-            <span class="tag">STRATEGY</span>
-            <a href="chess/" class="btn">ИГРАТЬ</a>
-        </div>
-
+    <div class="card game-card" data-name="minecraft">
+      <button class="favorite" onclick="toggleFavorite('minecraft',this)">♡</button>
+      <div class="emoji">⛏️</div><h3>Minecraft</h3>
+      <p>Строй, исследуй и выживай в огромном мире.</p>
+      <span class="tag">SANDBOX</span><br>
+      <a href="game.html?game=minecraft" class="btn">ИГРАТЬ</a>
     </div>
-
-    <div class="panel" style="margin-top:25px">
-        <h3>❤️ Избранные игры</h3>
-        <div id="favoritesList" class="empty">
-            Пока ничего не добавлено.
-        </div>
+    <div class="card game-card" data-name="gta 5 gta v">
+      <button class="favorite" onclick="toggleFavorite('gta',this)">♡</button>
+      <div class="emoji">🚘</div><h3>GTA V</h3>
+      <p>Большой открытый мир и приключения.</p>
+      <span class="tag">OPEN WORLD</span><br>
+      <a href="game.html?game=gta" class="btn">ИГРАТЬ</a>
     </div>
-</div>
+    <div class="card game-card" data-name="dota 2">
+      <button class="favorite" onclick="toggleFavorite('dota',this)">♡</button>
+      <div class="emoji">⚔️</div><h3>Dota 2</h3>
+      <p>Стратегия, герои и командные битвы.</p>
+      <span class="tag">STRATEGY</span><br>
+      <a href="game.html?game=dota" class="btn">ИГРАТЬ</a>
+    </div>
+    <div class="card game-card" data-name="valorant">
+      <button class="favorite" onclick="toggleFavorite('valorant',this)">♡</button>
+      <div class="emoji">🎯</div><h3>Valorant</h3>
+      <p>Тактический шутер с уникальными способностями.</p>
+      <span class="tag">SHOOTER</span><br>
+      <a href="game.html?game=valorant" class="btn">ИГРАТЬ</a>
+    </div>
+    <div class="card game-card" data-name="genshin impact геншин">
+      <button class="favorite" onclick="toggleFavorite('genshin',this)">♡</button>
+      <div class="emoji">🌌</div><h3>Genshin Impact</h3>
+      <p>Путешествуй по красивому открытому миру.</p>
+      <span class="tag">ADVENTURE</span><br>
+      <a href="game.html?game=genshin" class="btn">ИГРАТЬ</a>
+    </div>
+    <div class="card game-card" data-name="ayanokouji chess шахматы">
+      <button class="favorite" onclick="toggleFavorite('chess',this)">♡</button>
+      <div class="emoji">♟️</div><h3>AYANOKOJI CHESS</h3>
+      <p>Сразись с искусственным интеллектом и проверь свою стратегию.</p>
+      <span class="tag">STRATEGY</span><br>
+      <a href="chess/" class="btn">ИГРАТЬ</a>
+    </div>
+  </div>
 </section>
 
-<!-- МУЗЫКА -->
-
-<section class="content" id="music">
-<div class="container">
-
-    <h2 class="section-title">🎵 MUSIC PLAYER</h2>
-
-    <div class="panel">
-        <h3>Личный музыкальный плеер</h3>
-
-        <p style="color:#aaa;line-height:1.7">
-            Загрузи музыку со своего устройства и слушай её прямо на сайте.
-        </p>
-
-        <input type="file" id="musicFile" accept="audio/*">
-
-        <audio id="audioPlayer" controls style="width:100%;margin-top:15px">
-            Твой браузер не поддерживает аудио.
-        </audio>
-
-        <div class="player-status" id="musicStatus">
-            Музыка ещё не выбрана.
-        </div>
+<section id="profile">
+  <h2>Личный <span>кабинет</span></h2>
+  <div class="card">
+    <div class="profile-head">
+      <div class="avatar" id="profileAvatar">👤</div>
+      <div>
+        <h3 id="profileName">Игрок</h3>
+        <p class="muted" id="profileLevel">Уровень 1</p>
+      </div>
     </div>
-</div>
+    <div class="row" style="margin-top:20px">
+      <input id="nicknameInput" maxlength="20" placeholder="Твой никнейм">
+      <button onclick="changeNickname()">Сохранить ник</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label for="avatarSelect">Аватар:</label>
+      <select id="avatarSelect" onchange="changeAvatar()" style="background:#09090f;color:white;padding:10px;border-radius:8px">
+        <option>👤</option><option>😎</option><option>🦊</option>
+        <option>🐺</option><option>👑</option><option>🎭</option>
+        <option>⚡</option><option>🐉</option>
+      </select>
+    </div>
+    <div style="margin-top:22px">
+      <div class="row" style="justify-content:space-between">
+        <b id="xpLabel">0 / 100 XP</b>
+        <span class="muted" id="nextLevel">До следующего уровня: 100 XP</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="xpBar"></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="profileXP">0</strong><small>Всего XP</small></div>
+      <div class="stat"><strong id="profileCoins">100</strong><small>Монеты</small></div>
+      <div class="stat"><strong id="profileGames">0</strong><small>Игровые действия</small></div>
+    </div>
+    <button onclick="claimActivityXP()">Получить XP за активность</button>
+  </div>
 </section>
 
-<!-- ГАЛЕРЕЯ -->
-
-<section class="content" id="gallery">
-<div class="container">
-
-    <h2 class="section-title">🌌 ANIME GALLERY</h2>
-
-    <div class="panel">
-        <h3>Моя коллекция изображений</h3>
-
-        <p style="color:#aaa;margin-bottom:10px">
-            Добавляй собственные обои и любимые изображения.
-        </p>
-
-        <input type="file" id="imageFiles" accept="image/*" multiple>
-
-        <div class="grid" id="galleryGrid" style="margin-top:20px">
-            <div class="gallery-item"><span>♟</span></div>
-            <div class="gallery-item"><span>🌑</span></div>
-            <div class="gallery-item"><span>⚡</span></div>
-        </div>
-    </div>
-</div>
+<section id="achievements">
+  <h2>Мои <span>достижения</span></h2>
+  <div id="achievementList"></div>
 </section>
 
-<!-- ЧАТ -->
-
-<section class="content" id="chat">
-<div class="container">
-
-    <h2 class="section-title">💬 ЛИЧНЫЙ ЧАТ</h2>
-
-    <div class="panel">
-        <h3>Сообщения</h3>
-
-        <div id="messages" class="chat-messages">
-            <div class="empty">
-                Добро пожаловать! Напиши первое сообщение.
-            </div>
-        </div>
-
-        <input id="chatName" placeholder="Твоё имя">
-        <textarea id="chatText" placeholder="Напиши сообщение..."></textarea>
-
-        <button class="action" onclick="sendMessage()">
-            Отправить сообщение
-        </button>
-
-        <button class="action" onclick="clearMessages()">
-            Очистить чат
-        </button>
-
-        <p style="color:#888;font-size:12px;margin-top:15px">
-            Это локальный чат: сообщения сохраняются только
-            в браузере на данном устройстве.
-        </p>
-    </div>
-</div>
+<section id="tasks">
+  <h2>Ежедневные <span>задания</span></h2>
+  <p class="muted">Выполняй задания, получай опыт и монеты. Задания обновляются каждый день.</p>
+  <div id="taskList"></div>
 </section>
+
+<section id="shop">
+  <h2>Игровой <span>магазин</span></h2>
+  <p class="muted">Покупай оформление профиля за монеты.</p>
+  <div id="shopList" class="grid"></div>
+</section>
+
+<section id="leaders">
+  <h2>Таблица <span>лидеров</span></h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Место</th><th>Игрок</th><th>Уровень</th><th>XP</th></tr></thead>
+        <tbody id="leaderboard"></tbody>
+      </table>
+    </div>
+    <p class="notice">Сейчас это локальный рейтинг на данном устройстве. Для общего рейтинга всех пользователей понадобится сервер.</p>
+  </div>
+</section>
+</main>
 
 <footer>
-    <strong>AYANOKOJI</strong><br>
-    BEHIND EVERY MOVE IS A PLAN.<br>
-    © 2026 Personal Universe
+  <div class="logo">AYANOKOJI</div>
+  <p>Gaming Platform © 2026</p>
+  <p class="notice">Играй. Развивайся. Побеждай.</p>
 </footer>
 
+<div id="toast"></div>
+
 <script>
+const SAVE_KEY = "ayanokouji_platform_v1";
 
-/* БЕЗОПАСНОЕ ХРАНЕНИЕ */
-
-function readData(key, fallback) {
-    try {
-        const value = localStorage.getItem(key);
-        return value === null ? fallback : JSON.parse(value);
-    } catch (e) {
-        return fallback;
-    }
-}
-
-function saveData(key, value) {
-    try {
-        localStorage.setItem(key, JSON.stringify(value));
-        return true;
-    } catch (e) {
-        alert("Не удалось сохранить данные. Возможно, память браузера заполнена.");
-        return false;
-    }
-}
-
-/* ЧАСЫ И ДАТА */
-
-function updateClock() {
-    const now = new Date();
-
-    document.getElementById("time").textContent =
-        now.toLocaleTimeString("ru-RU");
-
-    document.getElementById("date").textContent =
-        now.toLocaleDateString("ru-RU", {
-            weekday: "long",
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        });
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-/* АНИМИРОВАННЫЕ ЧАСТИЦЫ */
-
-const particleBox = document.getElementById("particles");
-
-for (let i = 0; i < 22; i++) {
-    const p = document.createElement("div");
-    p.className = "particle";
-    p.textContent = "✦";
-    p.style.left = Math.random() * 100 + "%";
-    p.style.animationDuration = (7 + Math.random() * 12) + "s";
-    p.style.animationDelay = (Math.random() * 10) + "s";
-    p.style.fontSize = (10 + Math.random() * 20) + "px";
-    particleBox.appendChild(p);
-}
-
-/* ПРОФИЛЬ */
-
-function saveProfile() {
-    const name = document.getElementById("username").value.trim();
-    const nick = document.getElementById("nickname").value.trim();
-
-    if (!saveData("ayan_profile", {name, nick})) return;
-
-    showProfile();
-    alert("Профиль сохранён!");
-}
-
-function showProfile() {
-    const profile = readData("ayan_profile", {name:"",nick:""});
-
-    document.getElementById("username").value = profile.name || "";
-    document.getElementById("nickname").value = profile.nick || "";
-
-    document.getElementById("showName").textContent =
-        profile.name || "Не указано";
-
-    document.getElementById("showNick").textContent =
-        profile.nick || "Не указан";
-}
-
-showProfile();
-
-/* ПОИСК ИГР */
-
-function searchGames() {
-    const query = document.getElementById("search").value.toLowerCase().trim();
-    const cards = document.querySelectorAll(".game-card");
-    let found = 0;
-
-    cards.forEach(card => {
-        const match = card.dataset.name.includes(query);
-        card.style.display = match ? "" : "none";
-        if (match) found++;
-    });
-
-    document.getElementById("searchResults").textContent =
-        query ? "Найдено игр: " + found : "";
-}
-
-/* ИЗБРАННОЕ */
-
-const gameNames = {
-    cs2: "Counter-Strike 2",
-    minecraft: "Minecraft",
-    gta: "GTA V",
-    dota: "Dota 2",
-    valorant: "Valorant",
-    genshin: "Genshin Impact",
-    chess: "AYANOKOJI CHESS"
+const defaultData = {
+  name:"Игрок",
+  avatar:"👤",
+  xp:0,
+  coins:100,
+  games:0,
+  achievements:[],
+  completedTasks:[],
+  taskDate:"",
+  purchases:[],
+  favorites:[],
+  activityClaimDate:""
 };
 
-function toggleFavorite(id, button) {
-    let favorites = readData("ayan_favorites", []);
+let data = loadData();
 
-    if (favorites.includes(id)) {
-        favorites = favorites.filter(item => item !== id);
-    } else {
-        favorites.push(id);
+function loadData(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return saved ? {...defaultData,...saved} : {...defaultData};
+  }catch(e){
+    return {...defaultData};
+  }
+}
+
+function saveData(){
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+}
+
+function level(){
+  return Math.floor(data.xp/100)+1;
+}
+
+function xpInLevel(){
+  return data.xp%100;
+}
+
+function notify(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.style.display="none",2500);
+}
+
+function addXP(amount,reason){
+  data.xp+=amount;
+  data.coins+=Math.max(1,Math.floor(amount/5));
+  data.games++;
+  notify("+"+amount+" XP · "+reason);
+  checkAchievements();
+  saveData();
+  renderAll();
+}
+
+function changeNickname(){
+  const value=document.getElementById("nicknameInput").value.trim();
+  if(!value){notify("Введи никнейм");return;}
+  data.name=value.slice(0,20);
+  saveData();renderAll();notify("Никнейм сохранён");
+}
+
+function changeAvatar(){
+  data.avatar=document.getElementById("avatarSelect").value;
+  saveData();renderAll();notify("Аватар изменён");
+}
+
+function claimActivityXP(){
+  const today=new Date().toLocaleDateString("en-CA");
+  if(data.activityClaimDate===today){
+    notify("Сегодня ты уже получил награду");
+    return;
+  }
+  data.activityClaimDate=today;
+  data.xp+=10;
+  data.coins+=5;
+  checkAchievements();
+  saveData();renderAll();
+  notify("+10 XP и +5 монет за активность!");
+}
+
+const achievements=[
+  {id:"first",name:"Первый шаг",desc:"Получи первые 10 XP",icon:"🌟",check:()=>data.xp>=10},
+  {id:"level5",name:"Новичок",desc:"Достигни 5 уровня",icon:"🎖️",check:()=>level()>=5},
+  {id:"level10",name:"Мастер",desc:"Достигни 10 уровня",icon:"👑",check:()=>level()>=10},
+  {id:"coins500",name:"Богач",desc:"Собери 500 монет",icon:"💰",check:()=>data.coins>=500},
+  {id:"actions10",name:"Активный игрок",desc:"Выполни 10 игровых действий",icon:"🎮",check:()=>data.games>=10},
+  {id:"tasks3",name:"Исполнитель",desc:"Выполни 3 ежедневных задания",icon:"📜",check:()=>data.completedTasks.length>=3},
+  {id:"shop",name:"Покупатель",desc:"Купи первый предмет",icon:"🛒",check:()=>data.purchases.length>=1}
+];
+
+function checkAchievements(){
+  achievements.forEach(a=>{
+    if(a.check()&&!data.achievements.includes(a.id)){
+      data.achievements.push(a.id);
+      data.coins+=20;
+      notify("Новое достижение: "+a.name+"! +20 монет");
     }
-
-    if (!saveData("ayan_favorites", favorites)) return;
-
-    renderFavorites();
+  });
 }
 
-function renderFavorites() {
-    const favorites = readData("ayan_favorites", []);
-    const output = document.getElementById("favoritesList");
-
-    document.querySelectorAll(".favorite").forEach(button => {
-        const match = button.getAttribute("onclick").match(/'([^']+)'/);
-        if (!match) return;
-
-        const id = match[1];
-        const active = favorites.includes(id);
-
-        button.textContent = active ? "♥" : "♡";
-        button.classList.toggle("active", active);
-    });
-
-    output.innerHTML = "";
-
-    if (!favorites.length) {
-        output.textContent = "Пока ничего не добавлено.";
-        output.className = "empty";
-        return;
-    }
-
-    output.className = "";
-
-    favorites.forEach(id => {
-        const item = document.createElement("div");
-        item.className = "message";
-        item.textContent = "♥ " + (gameNames[id] || id);
-        output.appendChild(item);
-    });
+function renderAchievements(){
+  const el=document.getElementById("achievementList");
+  el.innerHTML="";
+  achievements.forEach(a=>{
+    const unlocked=data.achievements.includes(a.id);
+    el.innerHTML+=`
+      <div class="achievement ${unlocked?"":"locked"}">
+        <div class="row">
+          <span style="font-size:28px">${a.icon}</span>
+          <div>
+            <b>${a.name}</b>
+            <p>${a.desc}</p>
+          </div>
+          <span style="margin-left:auto">${unlocked?"✅ Получено":"🔒 Закрыто"}</span>
+        </div>
+      </div>`;
+  });
 }
 
-renderFavorites();
+const dailyTasks=[
+  {id:"visit",name:"Будь активным",desc:"Получи 10 XP за активность",reward:20,coins:10},
+  {id:"action",name:"Игровой опыт",desc:"Получи XP за игровое действие",reward:15,coins:8},
+  {id:"profile",name:"Настрой профиль",desc:"Сохрани свой никнейм",reward:10,coins:5}
+];
 
-/* МУЗЫКА */
-
-let currentAudioURL = null;
-
-document.getElementById("musicFile").addEventListener("change", function() {
-    const file = this.files[0];
-    if (!file) return;
-
-    if (currentAudioURL) URL.revokeObjectURL(currentAudioURL);
-
-    currentAudioURL = URL.createObjectURL(file);
-
-    const player = document.getElementById("audioPlayer");
-    player.src = currentAudioURL;
-    player.load();
-
-    document.getElementById("musicStatus").textContent =
-        "Выбрано: " + file.name;
-});
-
-/* ГАЛЕРЕЯ */
-
-document.getElementById("imageFiles").addEventListener("change", function() {
-    const files = Array.from(this.files);
-    const grid = document.getElementById("galleryGrid");
-
-    files.forEach(file => {
-        if (!file.type.startsWith("image/")) return;
-
-        const url = URL.createObjectURL(file);
-        const item = document.createElement("div");
-        item.className = "gallery-item";
-
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = "Изображение из галереи";
-
-        item.appendChild(img);
-        grid.appendChild(item);
-    });
-
-    this.value = "";
-});
-
-/* ЧАТ */
-
-function renderMessages() {
-    const messages = readData("ayan_messages", []);
-    const box = document.getElementById("messages");
-
-    box.innerHTML = "";
-
-    if (!messages.length) {
-        box.innerHTML = '<div class="empty">Сообщений пока нет.</div>';
-        return;
-    }
-
-    messages.forEach(message => {
-        const div = document.createElement("div");
-        div.className = "message";
-
-        const name = document.createElement("strong");
-        name.textContent = message.name + ": ";
-
-        const content = document.createElement("span");
-        content.textContent = message.text;
-
-        const time = document.createElement("small");
-        time.textContent = message.time;
-
-        div.appendChild(name);
-        div.appendChild(content);
-        div.appendChild(time);
-        box.appendChild(div);
-    });
-
-    box.scrollTop = box.scrollHeight;
+function resetDailyTasks(){
+  const today=new Date().toLocaleDateString("en-CA");
+  if(data.taskDate!==today){
+    data.taskDate=today;
+    data.completedTasks=[];
+    saveData();
+  }
 }
 
-function sendMessage() {
-    const nameInput = document.getElementById("chatName");
-    const textInput = document.getElementById("chatText");
-
-    const name = nameInput.value.trim() || "Гость";
-    const text = textInput.value.trim();
-
-    if (!text) {
-        alert("Напиши сообщение!");
-        return;
-    }
-
-    let messages = readData("ayan_messages", []);
-
-    messages.push({
-        name: name.substring(0, 30),
-        text: text.substring(0, 500),
-        time: new Date().toLocaleTimeString("ru-RU")
-    });
-
-    if (!saveData("ayan_messages", messages)) return;
-
-    textInput.value = "";
-    renderMessages();
+function completeTask(id){
+  if(data.completedTasks.includes(id)){notify("Задание уже выполнено");return;}
+  const task=dailyTasks.find(t=>t.id===id);
+  if(!task)return;
+  data.completedTasks.push(id);
+  data.xp+=task.reward;
+  data.coins+=task.coins;
+  checkAchievements();
+  saveData();renderAll();
+  notify("Задание выполнено! +"+task.reward+" XP");
 }
 
-function clearMessages() {
-    if (!confirm("Удалить все сообщения этого браузера?")) return;
-
-    saveData("ayan_messages", []);
-    renderMessages();
+function renderTasks(){
+  const el=document.getElementById("taskList");
+  el.innerHTML="";
+  dailyTasks.forEach(t=>{
+    const done=data.completedTasks.includes(t.id);
+    el.innerHTML+=`
+      <div class="task ${done?"done":""}">
+        <div>
+          <b>${t.name}</b>
+          <p>${t.desc}</p>
+          <small class="muted">Награда: ${t.reward} XP и ${t.coins} монет</small>
+        </div>
+        <button ${done?"disabled":""} onclick="completeTask('${t.id}')">
+          ${done?"Выполнено":"Забрать"}
+        </button>
+      </div>`;
+  });
 }
 
-renderMessages();
+const shopItems=[
+  {id:"fox",name:"Аватар Лиса",icon:"🦊",price:50,kind:"avatar",value:"🦊"},
+  {id:"wolf",name:"Аватар Волка",icon:"🐺",price:75,kind:"avatar",value:"🐺"},
+  {id:"king",name:"Аватар Короля",icon:"👑",price:120,kind:"avatar",value:"👑"},
+  {id:"dragon",name:"Аватар Дракона",icon:"🐉",price:150,kind:"avatar",value:"🐉"},
+  {id:"mask",name:"Аватар Маска",icon:"🎭",price:90,kind:"avatar",value:"🎭"}
+];
 
+function buyItem(id){
+  const item=shopItems.find(x=>x.id===id);
+  if(!item)return;
+  if(data.purchases.includes(id)){notify("Этот предмет уже куплен");return;}
+  if(data.coins<item.price){notify("Недостаточно монет");return;}
+  data.coins-=item.price;
+  data.purchases.push(id);
+  data.avatar=item.value;
+  checkAchievements();
+  saveData();renderAll();
+  notify("Покупка успешна!");
+}
+
+function renderShop(){
+  const el=document.getElementById("shopList");
+  el.innerHTML="";
+  shopItems.forEach(item=>{
+    const bought=data.purchases.includes(item.id);
+    el.innerHTML+=`
+      <div class="shop-item">
+        <div class="shop-icon">${item.icon}</div>
+        <div class="shop-info">
+          <b>${item.name}</b>
+          <p>Цена: ${item.price} монет</p>
+        </div>
+        <button ${bought?"disabled":""} onclick="buyItem('${item.id}')">
+          ${bought?"Куплено":"Купить"}
+        </button>
+      </div>`;
+  });
+}
+
+function renderLeaderboard(){
+  const el=document.getElementById("leaderboard");
+  el.innerHTML=`
+    <tr>
+      <td>🥇 1</td>
+      <td>${escapeHTML(data.name)} (Ты)</td>
+      <td>${level()}</td>
+      <td>${data.xp}</td>
+    </tr>`;
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function renderProfile(){
+  document.getElementById("profileName").textContent=data.name;
+  document.getElementById("profileAvatar").textContent=data.avatar;
+  document.getElementById("profileLevel").textContent="Уровень "+level();
+  document.getElementById("profileXP").textContent=data.xp;
+  document.getElementById("profileCoins").textContent=data.coins;
+  document.getElementById("profileGames").textContent=data.games;
+  document.getElementById("topLevel").textContent=level();
+  document.getElementById("topXP").textContent=data.xp;
+  document.getElementById("topCoins").textContent=data.coins;
+  document.getElementById("topAchievements").textContent=data.achievements.length;
+  document.getElementById("xpLabel").textContent=xpInLevel()+" / 100 XP";
+  document.getElementById("nextLevel").textContent="До следующего уровня: "+(100-xpInLevel())+" XP";
+  document.getElementById("xpBar").style.width=xpInLevel()+"%";
+  document.getElementById("nicknameInput").value=data.name;
+  document.getElementById("avatarSelect").value=data.avatar;
+}
+
+function renderAll(){
+  renderProfile();
+  renderAchievements();
+  renderTasks();
+  renderShop();
+  renderLeaderboard();
+}
+
+function searchGames(){
+  const q=document.getElementById("gameSearch").value.toLowerCase();
+  document.querySelectorAll(".game-card").forEach(card=>{
+    card.style.display=card.dataset.name.includes(q)?"":"none";
+  });
+}
+
+function toggleFavorite(id,button){
+  if(data.favorites.includes(id)){
+    data.favorites=data.favorites.filter(x=>x!==id);
+    button.textContent="♡";
+  }else{
+    data.favorites.push(id);
+    button.textContent="♥";
+  }
+  saveData();
+}
+
+function restoreFavorites(){
+  document.querySelectorAll(".game-card .favorite").forEach(btn=>{
+    const id=btn.getAttribute("onclick").match(/'([^']+)'/)[1];
+    if(data.favorites.includes(id))btn.textContent="♥";
+  });
+}
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.().catch(()=>notify("Полноэкранный режим недоступен"));
+  }else{
+    document.exitFullscreen?.();
+  }
+}
+
+resetDailyTasks();
+checkAchievements();
+renderAll();
+restoreFavorites();
 </script>
-
 </body>
 </html>
