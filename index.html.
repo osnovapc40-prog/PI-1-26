@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME ZONE — Игровой мир</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b14;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #151522;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #a855f7;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #241044, #101027);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #ccccdd;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #9333ea;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .games {
+            padding: 50px 8%;
+        }
+
+        .games h2 {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .game-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .game {
+            background: #191927;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .game h3 {
+            color: #c084fc;
+            margin: 12px 0;
+        }
+
+        .game p {
+            color: #bbbbcc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #151522;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎮 GAME ZONE</div>
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#games">Игры</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>МИР ИГР НАЧИНАЕТСЯ ЗДЕСЬ!</h1>
+        <p>Добро пожаловать в GAME ZONE — мир развлечений и игр.</p>
+        <a href="#games" class="btn">Смотреть игры</a>
+    </section>
+
+    <section class="games" id="games">
+        <h2>🔥 Популярные игры</h2>
+
+        <div class="game-list">
+            <div class="game">
+                <div style="font-size:50px;">🎯</div>
+                <h3>Counter-Strike 2</h3>
+                <p>Мир командных сражений.</p>
+            </div>
+
+            <div class="game">
+                <div style="font-size:50px;">⛏️</div>
+                <h3>Minecraft</h3>
+                <p>Строй свой собственный мир.</p>
+            </div>
+
+            <div class="game">
+                <div style="font-size:50px;">🚗</div>
+                <h3>GTA V</h3>
+                <p>Большой открытый мир.</p>
+            </div>
+
+            <div class="game">
+                <div style="font-size:50px;">⚔️</div>
+                <h3>Dota 2</h3>
+                <p>Стань легендой сражений.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 GAME ZONE. Все права защищены.
+    </footer>
+
+</body>
+</html>
