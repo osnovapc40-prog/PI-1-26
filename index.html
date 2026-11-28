@@ -2,261 +2,422 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAME ZONE | NEON GAMING</title>
 
-    <title>CAME ZONE — Игровой мир</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <meta name="description" content="CAME ZONE — мир популярных компьютерных игр.">
+html {
+    scroll-behavior: smooth;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    background: #070710;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+/* НЕОНОВЫЙ ФОН */
 
-        body {
-            background: #0b0b14;
-            color: white;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-        }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 15% 20%, #50108055, transparent 40%),
+        radial-gradient(ellipse at 85% 60%, #092d8050, transparent 40%),
+        radial-gradient(ellipse at 50% 100%, #8b00ff30, transparent 50%),
+        #070710;
+}
 
-        header {
-            background: #151522;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .13;
+    pointer-events: none;
+    background-image:
+        linear-gradient(#a855f7 1px, transparent 1px),
+        linear-gradient(90deg, #a855f7 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
 
-        .logo {
-            color: #a855f7;
-            font-size: 28px;
-            font-weight: bold;
-        }
+/* ПЛАВАЮЩИЕ ИГРОВЫЕ СИМВОЛЫ */
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            transition: color 0.3s;
-        }
+.floating {
+    position: fixed;
+    z-index: -1;
+    opacity: .12;
+    font-size: 90px;
+    filter: drop-shadow(0 0 20px #a855f7);
+    pointer-events: none;
+    animation: float 7s ease-in-out infinite;
+}
 
-        nav a:hover {
-            color: #c084fc;
-        }
+.f1 { top: 18%; left: 3%; }
+.f2 { top: 55%; right: 3%; animation-delay: 2s; }
+.f3 { top: 82%; left: 8%; animation-delay: 4s; }
+.f4 { top: 35%; right: 12%; animation-delay: 1s; }
 
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            background: linear-gradient(135deg, #241044, #101027);
-        }
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+}
 
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
+/* ШАПКА */
 
-        .hero p {
-            color: #ccccdd;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 20px 8%;
+    background: rgba(9, 9, 20, .92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #8b35ff55;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        .btn {
-            display: inline-block;
-            background: #9333ea;
-            color: white;
-            padding: 14px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #c084fc;
+    text-shadow: 0 0 15px #a855f7;
+}
 
-        .btn:hover {
-            background: #a855f7;
-            transform: translateY(-3px);
-        }
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
 
-        .games {
-            padding: 50px 8%;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
 
-        .games h2 {
-            font-size: 30px;
-            margin-bottom: 25px;
-        }
+nav a:hover {
+    color: #c084fc;
+    text-shadow: 0 0 12px #a855f7;
+}
 
-        .game-list {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(200px, 1fr)
-            );
-            gap: 20px;
-        }
+/* ГЛАВНЫЙ ЭКРАН */
 
-        .game {
-            background: #191927;
-            padding: 25px;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid #292940;
-            transition: 0.3s;
-        }
+.hero {
+    min-height: 570px;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
 
-        .game:hover {
-            transform: translateY(-7px);
-            border-color: #9333ea;
-            box-shadow: 0 5px 25px rgba(147, 51, 234, 0.2);
-        }
+.hero::before {
+    content: "🎮";
+    position: absolute;
+    font-size: 230px;
+    opacity: .07;
+    right: 5%;
+    top: 15%;
+    animation: float 6s infinite;
+}
 
-        .game-icon {
-            font-size: 50px;
-        }
+.hero h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    color: white;
+    text-shadow:
+        0 0 10px #a855f7,
+        0 0 30px #9333ea,
+        0 0 60px #6b21a8;
+    margin-bottom: 22px;
+}
 
-        .game h3 {
-            color: #c084fc;
-            margin: 12px 0;
-        }
+.hero p {
+    color: #d4c6eb;
+    font-size: 19px;
+    max-width: 650px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
-        .game p {
-            color: #bbbbcc;
-            line-height: 1.5;
-        }
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(90deg, #7e22ce, #a855f7);
+    border: 1px solid #d8b4fe;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 0 20px #9333ea88;
+    transition: .3s;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #151522;
-            color: #999;
-            margin-top: 30px;
-        }
+.btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px #a855f7;
+}
 
-        @media (max-width: 600px) {
-            header {
-                justify-content: center;
-                text-align: center;
-            }
+/* РАЗДЕЛ ИГР */
 
-            nav a {
-                margin: 0 10px;
-            }
+.games {
+    padding: 65px 8%;
+}
 
-            .hero {
-                padding: 70px 15px;
-            }
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    color: #d8b4fe;
+    text-shadow: 0 0 15px #9333ea;
+    margin-bottom: 40px;
+}
 
-            .hero h1 {
-                font-size: 32px;
-            }
+.game-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
 
-            .hero p {
-                font-size: 16px;
-            }
+.game {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1b1730, #10101c);
+    border: 1px solid #7838b9;
+    border-radius: 15px;
+    padding: 35px 22px;
+    text-align: center;
+    transition: .35s;
+}
 
-            .games {
-                padding: 35px 5%;
-            }
-        }
-    </style>
+.game::before {
+    content: "";
+    position: absolute;
+    top: -70px;
+    left: -70px;
+    width: 140px;
+    height: 140px;
+    background: #a855f7;
+    opacity: .12;
+    filter: blur(40px);
+}
+
+.game:hover {
+    transform: translateY(-10px);
+    border-color: #d8b4fe;
+    box-shadow: 0 0 25px #9333ea66;
+}
+
+.game-icon {
+    font-size: 65px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 12px #a855f7);
+}
+
+.game h3 {
+    color: #d8b4fe;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.game p {
+    color: #c1b7d4;
+    line-height: 1.6;
+}
+
+/* ДОПОЛНИТЕЛЬНЫЙ БЛОК */
+
+.about {
+    margin: 30px 8% 70px;
+    padding: 40px 25px;
+    text-align: center;
+    background: #171326cc;
+    border: 1px solid #9333ea66;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #6b21a822;
+}
+
+.about h2 {
+    color: #d8b4fe;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #c5bdd3;
+    line-height: 1.8;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #0c0b16;
+    border-top: 1px solid #9333ea66;
+    text-align: center;
+    padding: 30px 15px;
+    color: #999;
+}
+
+footer span {
+    color: #c084fc;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 470px;
+        padding: 70px 15px;
+    }
+
+    .games {
+        padding: 45px 5%;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .floating {
+        font-size: 55px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- ШАПКА САЙТА -->
+<!-- ИГРОВЫЕ ЭЛЕМЕНТЫ ФОНА -->
 
-    <header>
-        <div class="logo">🎮 CAME ZONE</div>
+<div class="floating f1">⚔️</div>
+<div class="floating f2">🎯</div>
+<div class="floating f3">⛏️</div>
+<div class="floating f4">🚀</div>
 
-        <nav>
-            <a href="#home">Главная</a>
-            <a href="#games">Игры</a>
-        </nav>
-    </header>
+<!-- ШАПКА -->
 
-    <!-- ГЛАВНЫЙ ЭКРАН -->
+<header>
+    <div class="logo">🎮 CAME ZONE</div>
 
-    <section class="hero" id="home">
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#games">Игры</a>
+        <a href="#about">О сайте</a>
+    </nav>
+</header>
 
-        <h1>МИР ИГР НАЧИНАЕТСЯ ЗДЕСЬ!</h1>
+<!-- ГЛАВНЫЙ ЭКРАН -->
 
-        <p>
-            Добро пожаловать в CAME ZONE —
-            мир развлечений и компьютерных игр.
-        </p>
+<section class="hero" id="home">
 
-        <a href="#games" class="btn">
-            Смотреть игры
-        </a>
+    <h1>CAME ZONE</h1>
 
-    </section>
+    <p>
+        Добро пожаловать в мир компьютерных игр!
+        Открой для себя новые игровые вселенные,
+        приключения и сражения.
+    </p>
 
-    <!-- СПИСОК ИГР -->
+    <a href="#games" class="btn">
+        🎮 ВЫБРАТЬ ИГРУ
+    </a>
 
-    <section class="games" id="games">
+</section>
 
-        <h2>🔥 Популярные игры</h2>
+<!-- ИГРЫ -->
 
-        <div class="game-list">
+<section class="games" id="games">
 
-            <div class="game">
-                <div class="game-icon">🎯</div>
+    <h2 class="section-title">
+        🔥 ПОПУЛЯРНЫЕ ИГРЫ
+    </h2>
 
-                <h3>Counter-Strike 2</h3>
+    <div class="game-list">
 
-                <p>
-                    Мир командных сражений.
-                </p>
-            </div>
-
-            <div class="game">
-                <div class="game-icon">⛏️</div>
-
-                <h3>Minecraft</h3>
-
-                <p>
-                    Строй свой собственный мир.
-                </p>
-            </div>
-
-            <div class="game">
-                <div class="game-icon">🚗</div>
-
-                <h3>GTA V</h3>
-
-                <p>
-                    Большой открытый мир.
-                </p>
-            </div>
-
-            <div class="game">
-                <div class="game-icon">⚔️</div>
-
-                <h3>Dota 2</h3>
-
-                <p>
-                    Стань легендой сражений.
-                </p>
-            </div>
-
+        <div class="game">
+            <div class="game-icon">🎯</div>
+            <h3>Counter-Strike 2</h3>
+            <p>
+                Тактические сражения,
+                командная игра и победа.
+            </p>
         </div>
 
-    </section>
+        <div class="game">
+            <div class="game-icon">⛏️</div>
+            <h3>Minecraft</h3>
+            <p>
+                Исследуй мир, строй дома
+                и создавай собственные приключения.
+            </p>
+        </div>
 
-    <!-- ПОДВАЛ -->
+        <div class="game">
+            <div class="game-icon">🚗</div>
+            <h3>GTA V</h3>
+            <p>
+                Огромный открытый мир,
+                автомобили и приключения.
+            </p>
+        </div>
 
-    <footer>
-        © 2026 CAME ZONE. Все права защищены.
-    </footer>
+        <div class="game">
+            <div class="game-icon">⚔️</div>
+            <h3>Dota 2</h3>
+            <p>
+                Выбирай героев,
+                сражайся и побеждай.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- О САЙТЕ -->
+
+<section class="about" id="about">
+
+    <h2>🌌 О CAME ZONE</h2>
+
+    <p>
+        CAME ZONE — место для настоящих любителей игр.
+        Здесь встречаются игровые миры,
+        технологии и атмосфера гейминга.
+        Добро пожаловать!
+    </p>
+
+</section>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+    © 2026 <span>CAME ZONE</span> |
+    Gaming Never Stops 🎮
+</footer>
 
 </body>
 </html>
