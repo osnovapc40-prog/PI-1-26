@@ -4,27 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CAME ZONE | NEON GAMING</title>
+<title>AYANOKOJI | Personal Universe</title>
 
 <style>
+:root {
+    --bg: #08080c;
+    --panel: #111118;
+    --purple: #a855f7;
+    --light: #d8b4fe;
+    --text: #eeeeF5;
+    --muted: #9999aa;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-    background: #070710;
-    color: white;
+    background: var(--bg);
+    color: var(--text);
     font-family: Arial, sans-serif;
     overflow-x: hidden;
 }
 
-/* НЕОНОВЫЙ ФОН */
+button, input, textarea {
+    font-family: inherit;
+}
+
+button { cursor: pointer; }
 
 body::before {
     content: "";
@@ -32,392 +43,876 @@ body::before {
     inset: 0;
     z-index: -2;
     background:
-        radial-gradient(ellipse at 15% 20%, #50108055, transparent 40%),
-        radial-gradient(ellipse at 85% 60%, #092d8050, transparent 40%),
-        radial-gradient(ellipse at 50% 100%, #8b00ff30, transparent 50%),
-        #070710;
+      radial-gradient(circle at 15% 15%, #51108033, transparent 35%),
+      radial-gradient(circle at 85% 70%, #24207833, transparent 40%),
+      #08080c;
 }
 
-body::after {
-    content: "";
+#particles {
     position: fixed;
     inset: 0;
-    z-index: -1;
-    opacity: .13;
     pointer-events: none;
-    background-image:
-        linear-gradient(#a855f7 1px, transparent 1px),
-        linear-gradient(90deg, #a855f7 1px, transparent 1px);
-    background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, black, transparent);
-}
-
-/* ПЛАВАЮЩИЕ ИГРОВЫЕ СИМВОЛЫ */
-
-.floating {
-    position: fixed;
     z-index: -1;
-    opacity: .12;
-    font-size: 90px;
-    filter: drop-shadow(0 0 20px #a855f7);
-    pointer-events: none;
-    animation: float 7s ease-in-out infinite;
+    overflow: hidden;
 }
 
-.f1 { top: 18%; left: 3%; }
-.f2 { top: 55%; right: 3%; animation-delay: 2s; }
-.f3 { top: 82%; left: 8%; animation-delay: 4s; }
-.f4 { top: 35%; right: 12%; animation-delay: 1s; }
-
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-25px) rotate(8deg); }
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: #a855f7;
+    opacity: .25;
+    animation: rise linear infinite;
 }
 
-/* ШАПКА */
+@keyframes rise {
+    from { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: .3; }
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
 
 header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    padding: 20px 8%;
-    background: rgba(9, 9, 20, .92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid #8b35ff55;
+    z-index: 20;
+    background: rgba(8,8,12,.95);
+    border-bottom: 1px solid #a855f755;
+    padding: 17px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    font-size: 27px;
+    color: var(--light);
+    font-size: 26px;
     font-weight: bold;
-    color: #c084fc;
-    text-shadow: 0 0 15px #a855f7;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px var(--purple);
 }
 
 nav {
     display: flex;
-    gap: 25px;
     flex-wrap: wrap;
+    gap: 19px;
 }
 
 nav a {
-    color: white;
+    color: #ddd;
     text-decoration: none;
+    font-size: 14px;
     transition: .3s;
 }
 
-nav a:hover {
-    color: #c084fc;
-    text-shadow: 0 0 12px #a855f7;
-}
-
-/* ГЛАВНЫЙ ЭКРАН */
+nav a:hover { color: var(--light); }
 
 .hero {
     min-height: 570px;
     padding: 100px 20px;
+    text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
     position: relative;
-    overflow: hidden;
+    background:
+      linear-gradient(90deg, #08080cf5, #08080c88, #08080cf5),
+      radial-gradient(ellipse at center, #46106b77, transparent 65%);
 }
 
 .hero::before {
-    content: "🎮";
+    content: "綾小路";
     position: absolute;
-    font-size: 230px;
-    opacity: .07;
-    right: 5%;
-    top: 15%;
-    animation: float 6s infinite;
+    font-size: clamp(100px, 25vw, 250px);
+    font-weight: bold;
+    color: #a855f7;
+    opacity: .045;
+    pointer-events: none;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 7vw, 75px);
+    position: relative;
+    font-size: clamp(42px, 8vw, 85px);
+    letter-spacing: 8px;
     color: white;
-    text-shadow:
-        0 0 10px #a855f7,
-        0 0 30px #9333ea,
-        0 0 60px #6b21a8;
-    margin-bottom: 22px;
+    text-shadow: 0 0 15px #9333ea, 0 0 40px #9333ea;
+}
+
+.hero .subtitle {
+    color: var(--light);
+    letter-spacing: 5px;
+    margin: 20px 0;
+    font-size: 14px;
 }
 
 .hero p {
-    color: #d4c6eb;
-    font-size: 19px;
+    color: #bbb;
     max-width: 650px;
-    line-height: 1.7;
-    margin-bottom: 30px;
+    line-height: 1.8;
+    margin-bottom: 28px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 15px 35px;
-    background: linear-gradient(90deg, #7e22ce, #a855f7);
-    border: 1px solid #d8b4fe;
+    border: 1px solid var(--purple);
+    background: #811bc344;
     color: white;
+    padding: 13px 27px;
+    border-radius: 5px;
     text-decoration: none;
-    border-radius: 8px;
-    box-shadow: 0 0 20px #9333ea88;
+    display: inline-block;
     transition: .3s;
 }
 
 .btn:hover {
-    transform: scale(1.07);
-    box-shadow: 0 0 35px #a855f7;
+    background: var(--purple);
+    box-shadow: 0 0 25px var(--purple);
 }
 
-/* РАЗДЕЛ ИГР */
+.clock {
+    margin-top: 30px;
+    color: var(--light);
+    font-size: 18px;
+    letter-spacing: 2px;
+}
 
-.games {
-    padding: 65px 8%;
+.clock small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+section.content {
+    padding: 65px 0;
 }
 
 .section-title {
+    font-size: 30px;
+    color: var(--light);
+    margin-bottom: 30px;
     text-align: center;
-    font-size: 36px;
-    color: #d8b4fe;
-    text-shadow: 0 0 15px #9333ea;
-    margin-bottom: 40px;
+    text-shadow: 0 0 12px #9333ea88;
 }
 
-.game-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
-}
-
-.game {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(145deg, #1b1730, #10101c);
-    border: 1px solid #7838b9;
-    border-radius: 15px;
-    padding: 35px 22px;
-    text-align: center;
-    transition: .35s;
-}
-
-.game::before {
-    content: "";
-    position: absolute;
-    top: -70px;
-    left: -70px;
-    width: 140px;
-    height: 140px;
-    background: #a855f7;
-    opacity: .12;
-    filter: blur(40px);
-}
-
-.game:hover {
-    transform: translateY(-10px);
-    border-color: #d8b4fe;
-    box-shadow: 0 0 25px #9333ea66;
-}
-
-.game-icon {
-    font-size: 65px;
-    margin-bottom: 18px;
-    filter: drop-shadow(0 0 12px #a855f7);
-}
-
-.game h3 {
-    color: #d8b4fe;
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.game p {
-    color: #c1b7d4;
-    line-height: 1.6;
-}
-
-/* ДОПОЛНИТЕЛЬНЫЙ БЛОК */
-
-.about {
-    margin: 30px 8% 70px;
-    padding: 40px 25px;
-    text-align: center;
-    background: #171326cc;
-    border: 1px solid #9333ea66;
-    border-radius: 15px;
-    box-shadow: 0 0 30px #6b21a822;
-}
-
-.about h2 {
-    color: #d8b4fe;
+.panel {
+    background: linear-gradient(145deg, #17131f, #101017);
+    border: 1px solid #7738a955;
+    border-radius: 12px;
+    padding: 25px;
     margin-bottom: 20px;
 }
 
-.about p {
-    color: #c5bdd3;
-    line-height: 1.8;
+.panel h3 {
+    color: var(--light);
+    margin-bottom: 15px;
 }
 
-/* ПОДВАЛ */
+input, textarea {
+    background: #08080f;
+    color: white;
+    border: 1px solid #49305e;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    margin: 7px 0;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 10px #9333ea55;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.action {
+    background: #7022ad;
+    color: white;
+    border: 1px solid #a855f7;
+    padding: 11px 18px;
+    border-radius: 6px;
+    margin-top: 8px;
+    transition: .3s;
+}
+
+.action:hover {
+    background: #9333ea;
+    box-shadow: 0 0 15px #9333ea77;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.game-card {
+    background: #14131d;
+    border: 1px solid #583477;
+    border-radius: 12px;
+    padding: 25px;
+    transition: .3s;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 0 22px #9333ea55;
+}
+
+.game-card .emoji {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    color: var(--light);
+    margin-bottom: 10px;
+}
+
+.game-card p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+    min-height: 45px;
+}
+
+.favorite {
+    float: right;
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 23px;
+}
+
+.favorite.active { color: #ff4c9a; }
+
+.tag {
+    display: inline-block;
+    color: var(--light);
+    border: 1px solid #713e94;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.profile-info {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.profile-info strong { color: white; }
+
+.gallery-item {
+    min-height: 150px;
+    border-radius: 10px;
+    border: 1px solid #693d85;
+    background: radial-gradient(circle, #532078, #11111a 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.gallery-item span {
+    font-size: 40px;
+}
+
+.gallery-item button {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+}
+
+.chat-messages {
+    background: #08080f;
+    border: 1px solid #49305e;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 120px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.message {
+    padding: 10px;
+    border-bottom: 1px solid #28202f;
+    overflow-wrap: anywhere;
+}
+
+.message strong { color: var(--light); }
+.message small { color: #777; margin-left: 8px; }
+
+.player-status {
+    color: #a8e5b2;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.empty {
+    color: #888;
+    text-align: center;
+    padding: 20px;
+}
 
 footer {
-    background: #0c0b16;
-    border-top: 1px solid #9333ea66;
-    text-align: center;
     padding: 30px 15px;
-    color: #999;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #703b9955;
+    line-height: 2;
 }
 
-footer span {
-    color: #c084fc;
+footer strong { color: var(--light); }
+
+#searchResults {
+    margin-top: 15px;
+    color: var(--muted);
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ */
+.hidden { display: none !important; }
 
-@media(max-width: 600px) {
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        min-height: 470px;
-        padding: 70px 15px;
-    }
-
-    .games {
-        padding: 45px 5%;
-    }
-
-    .section-title {
-        font-size: 28px;
-    }
-
-    .floating {
-        font-size: 55px;
-    }
+@media(max-width: 650px) {
+    header { justify-content: center; }
+    .logo { font-size: 22px; }
+    nav { justify-content: center; gap: 13px; }
+    nav a { font-size: 12px; }
+    .hero { min-height: 480px; padding: 65px 15px; }
+    .hero h1 { letter-spacing: 3px; }
+    .container { width: 92%; }
+    section.content { padding: 45px 0; }
+    .section-title { font-size: 25px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ИГРОВЫЕ ЭЛЕМЕНТЫ ФОНА -->
-
-<div class="floating f1">⚔️</div>
-<div class="floating f2">🎯</div>
-<div class="floating f3">⛏️</div>
-<div class="floating f4">🚀</div>
-
-<!-- ШАПКА -->
+<div id="particles"></div>
 
 <header>
-    <div class="logo">🎮 CAME ZONE</div>
+    <div class="logo">AYANOKOJI</div>
 
     <nav>
         <a href="#home">Главная</a>
+        <a href="#profile">Профиль</a>
         <a href="#games">Игры</a>
-        <a href="#about">О сайте</a>
+        <a href="#music">Музыка</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#chat">Чат</a>
     </nav>
 </header>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
+<!-- ГЛАВНАЯ -->
 
 <section class="hero" id="home">
+    <h1>AYANOKOJI</h1>
 
-    <h1>CAME ZONE</h1>
+    <div class="subtitle">BEHIND EVERY MOVE IS A PLAN</div>
 
     <p>
-        Добро пожаловать в мир компьютерных игр!
-        Открой для себя новые игровые вселенные,
-        приключения и сражения.
+        Добро пожаловать в мою вселенную.
+        Игры, аниме, музыка и технологии.
+        Здесь разум всегда сильнее силы.
     </p>
 
-    <a href="#games" class="btn">
-        🎮 ВЫБРАТЬ ИГРУ
-    </a>
+    <a href="#games" class="btn">ВОЙТИ В МИР</a>
 
+    <div class="clock">
+        <span id="time">00:00:00</span>
+        <small id="date">Загрузка даты...</small>
+    </div>
 </section>
 
-<!-- ИГРЫ -->
+<!-- ПРОФИЛЬ -->
 
-<section class="games" id="games">
+<section class="content" id="profile">
+<div class="container">
+    <h2 class="section-title">♟ МОЙ ПРОФИЛЬ</h2>
 
-    <h2 class="section-title">
-        🔥 ПОПУЛЯРНЫЕ ИГРЫ
-    </h2>
+    <div class="panel">
+        <h3>Личные данные</h3>
 
-    <div class="game-list">
+        <input id="username" placeholder="Твоё имя">
+        <input id="nickname" placeholder="Твой никнейм">
 
-        <div class="game">
-            <div class="game-icon">🎯</div>
+        <button class="action" onclick="saveProfile()">
+            Сохранить профиль
+        </button>
+
+        <div class="profile-info" style="margin-top:20px">
+            <p>Имя: <strong id="showName">Не указано</strong></p>
+            <p>Никнейм: <strong id="showNick">Не указан</strong></p>
+            <p>Статус: <strong>Стратег</strong></p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ПОИСК И ИГРЫ -->
+
+<section class="content" id="games">
+<div class="container">
+
+    <h2 class="section-title">🎮 ИГРОВАЯ КОЛЛЕКЦИЯ</h2>
+
+    <div class="panel">
+        <h3>🔎 Поиск игр</h3>
+
+        <input
+            id="search"
+            placeholder="Например Minecraft..."
+            oninput="searchGames()"
+        >
+
+        <div id="searchResults"></div>
+    </div>
+
+    <div class="grid" id="gameGrid">
+
+        <div class="game-card" data-name="counter strike 2 cs2">
+            <button class="favorite" onclick="toggleFavorite('cs2',this)">♡</button>
+            <div class="emoji">🎯</div>
             <h3>Counter-Strike 2</h3>
-            <p>
-                Тактические сражения,
-                командная игра и победа.
-            </p>
+            <p>Тактические сражения, командная работа и стратегия.</p>
+            <span class="tag">SHOOTER</span>
         </div>
 
-        <div class="game">
-            <div class="game-icon">⛏️</div>
+        <div class="game-card" data-name="minecraft майнкрафт">
+            <button class="favorite" onclick="toggleFavorite('minecraft',this)">♡</button>
+            <div class="emoji">⛏️</div>
             <h3>Minecraft</h3>
-            <p>
-                Исследуй мир, строй дома
-                и создавай собственные приключения.
-            </p>
+            <p>Создавай собственные миры и исследуй бесконечность.</p>
+            <span class="tag">SANDBOX</span>
         </div>
 
-        <div class="game">
-            <div class="game-icon">🚗</div>
+        <div class="game-card" data-name="gta 5 gta v">
+            <button class="favorite" onclick="toggleFavorite('gta',this)">♡</button>
+            <div class="emoji">🚗</div>
             <h3>GTA V</h3>
-            <p>
-                Огромный открытый мир,
-                автомобили и приключения.
-            </p>
+            <p>Большой открытый мир, машины и приключения.</p>
+            <span class="tag">ACTION</span>
         </div>
 
-        <div class="game">
-            <div class="game-icon">⚔️</div>
+        <div class="game-card" data-name="dota 2">
+            <button class="favorite" onclick="toggleFavorite('dota',this)">♡</button>
+            <div class="emoji">⚔️</div>
             <h3>Dota 2</h3>
-            <p>
-                Выбирай героев,
-                сражайся и побеждай.
-            </p>
+            <p>Выбирай героев и побеждай в командных битвах.</p>
+            <span class="tag">MOBA</span>
+        </div>
+
+        <div class="game-card" data-name="valorant валорант">
+            <button class="favorite" onclick="toggleFavorite('valorant',this)">♡</button>
+            <div class="emoji">🔫</div>
+            <h3>Valorant</h3>
+            <p>Тактический шутер с уникальными способностями.</p>
+            <span class="tag">SHOOTER</span>
+        </div>
+
+        <div class="game-card" data-name="genshin impact геншин">
+            <button class="favorite" onclick="toggleFavorite('genshin',this)">♡</button>
+            <div class="emoji">🌌</div>
+            <h3>Genshin Impact</h3>
+            <p>Открытый фантастический мир и путешествия.</p>
+            <span class="tag">RPG</span>
         </div>
 
     </div>
 
+    <div class="panel" style="margin-top:25px">
+        <h3>❤️ Избранные игры</h3>
+        <div id="favoritesList" class="empty">
+            Пока ничего не добавлено.
+        </div>
+    </div>
+</div>
 </section>
 
-<!-- О САЙТЕ -->
+<!-- МУЗЫКА -->
 
-<section class="about" id="about">
+<section class="content" id="music">
+<div class="container">
 
-    <h2>🌌 О CAME ZONE</h2>
+    <h2 class="section-title">🎵 MUSIC PLAYER</h2>
 
-    <p>
-        CAME ZONE — место для настоящих любителей игр.
-        Здесь встречаются игровые миры,
-        технологии и атмосфера гейминга.
-        Добро пожаловать!
-    </p>
+    <div class="panel">
+        <h3>Личный музыкальный плеер</h3>
 
+        <p style="color:#aaa;line-height:1.7">
+            Загрузи музыку со своего устройства и слушай её прямо на сайте.
+        </p>
+
+        <input type="file" id="musicFile" accept="audio/*">
+
+        <audio id="audioPlayer" controls style="width:100%;margin-top:15px">
+            Твой браузер не поддерживает аудио.
+        </audio>
+
+        <div class="player-status" id="musicStatus">
+            Музыка ещё не выбрана.
+        </div>
+    </div>
+</div>
 </section>
 
-<!-- ПОДВАЛ -->
+<!-- ГАЛЕРЕЯ -->
+
+<section class="content" id="gallery">
+<div class="container">
+
+    <h2 class="section-title">🌌 ANIME GALLERY</h2>
+
+    <div class="panel">
+        <h3>Моя коллекция изображений</h3>
+
+        <p style="color:#aaa;margin-bottom:10px">
+            Добавляй собственные обои и любимые изображения.
+        </p>
+
+        <input type="file" id="imageFiles" accept="image/*" multiple>
+
+        <div class="grid" id="galleryGrid" style="margin-top:20px">
+            <div class="gallery-item"><span>♟</span></div>
+            <div class="gallery-item"><span>🌑</span></div>
+            <div class="gallery-item"><span>⚡</span></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ЧАТ -->
+
+<section class="content" id="chat">
+<div class="container">
+
+    <h2 class="section-title">💬 ЛИЧНЫЙ ЧАТ</h2>
+
+    <div class="panel">
+        <h3>Сообщения</h3>
+
+        <div id="messages" class="chat-messages">
+            <div class="empty">
+                Добро пожаловать! Напиши первое сообщение.
+            </div>
+        </div>
+
+        <input id="chatName" placeholder="Твоё имя">
+        <textarea id="chatText" placeholder="Напиши сообщение..."></textarea>
+
+        <button class="action" onclick="sendMessage()">
+            Отправить сообщение
+        </button>
+
+        <button class="action" onclick="clearMessages()">
+            Очистить чат
+        </button>
+
+        <p style="color:#888;font-size:12px;margin-top:15px">
+            Это локальный чат: сообщения сохраняются только
+            в браузере на данном устройстве.
+        </p>
+    </div>
+</div>
+</section>
 
 <footer>
-    © 2026 <span>CAME ZONE</span> |
-    Gaming Never Stops 🎮
+    <strong>AYANOKOJI</strong><br>
+    BEHIND EVERY MOVE IS A PLAN.<br>
+    © 2026 Personal Universe
 </footer>
+
+<script>
+/* БЕЗОПАСНОЕ ХРАНЕНИЕ */
+
+function readData(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+    } catch (e) {
+        return fallback;
+    }
+}
+
+function saveData(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch (e) {
+        alert("Не удалось сохранить данные. Возможно, память браузера заполнена.");
+        return false;
+    }
+}
+
+/* ЧАСЫ И ДАТА */
+
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("time").textContent =
+        now.toLocaleTimeString("ru-RU");
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("ru-RU", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* АНИМИРОВАННЫЕ ЧАСТИЦЫ */
+
+const particleBox = document.getElementById("particles");
+
+for (let i = 0; i < 22; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.textContent = "✦";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = (7 + Math.random() * 12) + "s";
+    p.style.animationDelay = (Math.random() * 10) + "s";
+    p.style.fontSize = (10 + Math.random() * 20) + "px";
+    particleBox.appendChild(p);
+}
+
+/* ПРОФИЛЬ */
+
+function saveProfile() {
+    const name = document.getElementById("username").value.trim();
+    const nick = document.getElementById("nickname").value.trim();
+
+    if (!saveData("ayan_profile", {name, nick})) return;
+
+    showProfile();
+    alert("Профиль сохранён!");
+}
+
+function showProfile() {
+    const profile = readData("ayan_profile", {name:"",nick:""});
+
+    document.getElementById("username").value = profile.name || "";
+    document.getElementById("nickname").value = profile.nick || "";
+
+    document.getElementById("showName").textContent =
+        profile.name || "Не указано";
+
+    document.getElementById("showNick").textContent =
+        profile.nick || "Не указан";
+}
+
+showProfile();
+
+/* ПОИСК ИГР */
+
+function searchGames() {
+    const query = document.getElementById("search").value.toLowerCase().trim();
+    const cards = document.querySelectorAll(".game-card");
+    let found = 0;
+
+    cards.forEach(card => {
+        const match = card.dataset.name.includes(query);
+        card.style.display = match ? "" : "none";
+        if (match) found++;
+    });
+
+    document.getElementById("searchResults").textContent =
+        query ? "Найдено игр: " + found : "";
+}
+
+/* ИЗБРАННОЕ */
+
+const gameNames = {
+    cs2: "Counter-Strike 2",
+    minecraft: "Minecraft",
+    gta: "GTA V",
+    dota: "Dota 2",
+    valorant: "Valorant",
+    genshin: "Genshin Impact"
+};
+
+function toggleFavorite(id, button) {
+    let favorites = readData("ayan_favorites", []);
+
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(item => item !== id);
+    } else {
+        favorites.push(id);
+    }
+
+    if (!saveData("ayan_favorites", favorites)) return;
+
+    renderFavorites();
+}
+
+function renderFavorites() {
+    const favorites = readData("ayan_favorites", []);
+    const output = document.getElementById("favoritesList");
+
+    document.querySelectorAll(".favorite").forEach(button => {
+        const id = button.getAttribute("onclick").match(/'([^']+)'/)[1];
+        const active = favorites.includes(id);
+        button.textContent = active ? "♥" : "♡";
+        button.classList.toggle("active", active);
+    });
+
+    output.innerHTML = "";
+
+    if (!favorites.length) {
+        output.textContent = "Пока ничего не добавлено.";
+        output.className = "empty";
+        return;
+    }
+
+    output.className = "";
+
+    favorites.forEach(id => {
+        const item = document.createElement("div");
+        item.className = "message";
+        item.textContent = "♥ " + (gameNames[id] || id);
+        output.appendChild(item);
+    });
+}
+
+renderFavorites();
+
+/* МУЗЫКА */
+
+let currentAudioURL = null;
+
+document.getElementById("musicFile").addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (currentAudioURL) URL.revokeObjectURL(currentAudioURL);
+
+    currentAudioURL = URL.createObjectURL(file);
+
+    const player = document.getElementById("audioPlayer");
+    player.src = currentAudioURL;
+    player.load();
+
+    document.getElementById("musicStatus").textContent =
+        "Выбрано: " + file.name;
+});
+
+/* ГАЛЕРЕЯ */
+
+document.getElementById("imageFiles").addEventListener("change", function() {
+    const files = Array.from(this.files);
+    const grid = document.getElementById("galleryGrid");
+
+    files.forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+
+        const url = URL.createObjectURL(file);
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Изображение из галереи";
+
+        item.appendChild(img);
+        grid.appendChild(item);
+    });
+
+    this.value = "";
+});
+
+/* ЧАТ */
+
+function renderMessages() {
+    const messages = readData("ayan_messages", []);
+    const box = document.getElementById("messages");
+
+    box.innerHTML = "";
+
+    if (!messages.length) {
+        box.innerHTML = '<div class="empty">Сообщений пока нет.</div>';
+        return;
+    }
+
+    messages.forEach(message => {
+        const div = document.createElement("div");
+        div.className = "message";
+
+        const name = document.createElement("strong");
+        name.textContent = message.name + ": ";
+
+        const content = document.createElement("span");
+        content.textContent = message.text;
+
+        const time = document.createElement("small");
+        time.textContent = message.time;
+
+        div.appendChild(name);
+        div.appendChild(content);
+        div.appendChild(time);
+        box.appendChild(div);
+    });
+
+    box.scrollTop = box.scrollHeight;
+}
+
+function sendMessage() {
+    const nameInput = document.getElementById("chatName");
+    const textInput = document.getElementById("chatText");
+
+    const name = nameInput.value.trim() || "Гость";
+    const text = textInput.value.trim();
+
+    if (!text) {
+        alert("Напиши сообщение!");
+        return;
+    }
+
+    let messages = readData("ayan_messages", []);
+
+    messages.push({
+        name: name.substring(0, 30),
+        text: text.substring(0, 500),
+        time: new Date().toLocaleTimeString("ru-RU")
+    });
+
+    if (!saveData("ayan_messages", messages)) return;
+
+    textInput.value = "";
+    renderMessages();
+}
+
+function clearMessages() {
+    if (!confirm("Удалить все сообщения этого браузера?")) return;
+
+    saveData("ayan_messages", []);
+    renderMessages();
+}
+
+renderMessages();
+</script>
 
 </body>
 </html>
