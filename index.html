@@ -3,611 +3,393 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AYANOKOJI — Gaming Platform</title>
 <style>
 :root{
-  --bg:#08080c;
-  --panel:#111118;
-  --panel2:#171722;
-  --purple:#a855f7;
-  --light:#d8b4fe;
-  --text:#eeeeF5;
-  --muted:#9999aa;
-  --green:#4ade80;
-  --border:#292337;
+--bg:#08080c;--panel:#111118;--panel2:#191522;
+--purple:#a855f7;--light:#d8b4fe;--text:#eeeeF5;
+--muted:#9999aa;--border:#30223e;--green:#4ade80
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;
-}
-button,input{font:inherit}
-button,a{ -webkit-tap-highlight-color:transparent }
-header{
-  position:sticky;top:0;z-index:100;
-  background:#09090eee;backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-  padding:14px 5%;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#09090fee;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--light)}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{
-  color:var(--muted);text-decoration:none;padding:9px 12px;
-  border-radius:8px;font-size:13px;
-}
-nav a:hover{background:#21152e;color:white}
-button,.btn{
-  border:0;border-radius:9px;padding:11px 16px;
-  background:linear-gradient(120deg,#9333ea,#6d28d9);
-  color:white;cursor:pointer;text-decoration:none;
-  display:inline-block;font-weight:bold;
-}
-button:hover,.btn:hover{filter:brightness(1.2)}
-button.secondary,.secondary{
-  background:#24202e;border:1px solid #40314f;
-}
-button:disabled{opacity:.4;cursor:not-allowed}
-main{max-width:1200px;margin:auto;padding:25px 18px 60px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:9px;border-radius:8px;font-size:13px}
+nav a:hover{background:#29183a;color:white}
+main{max-width:1200px;margin:auto;padding:22px 16px 55px}
 section{margin:35px 0;scroll-margin-top:100px}
-.hero{
-  padding:55px 25px;text-align:center;border:1px solid #38234d;
-  border-radius:20px;
-  background:radial-gradient(ellipse at top,#32134d 0%,#11101a 50%,#08080c 100%);
-}
-.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px;letter-spacing:5px}
+h2{font-size:25px}h2 span{color:var(--light)}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;background:linear-gradient(120deg,#9333ea,#6d28d9);color:white;cursor:pointer;text-decoration:none;display:inline-block;font-weight:bold;font-size:13px}
+button:hover,.btn:hover{filter:brightness(1.2)}
+.secondary{background:#292333;border:1px solid #49365c}
+input,select{background:#09090f;border:1px solid #49365c;color:white;padding:11px;border-radius:8px;max-width:100%}
+input:focus{outline:1px solid var(--purple)}
+.hero{padding:55px 20px;text-align:center;border:1px solid #49305e;border-radius:20px;background:radial-gradient(ellipse at top,#35144f,#11101a 55%,#08080c)}
+.hero h1{font-size:clamp(32px,6vw,58px);letter-spacing:4px;margin:0}
 .hero h1 span{color:var(--light)}
 .hero p{color:var(--muted);line-height:1.7}
-.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-h2{font-size:25px;margin-bottom:18px}
-h2 span{color:var(--light)}
-.muted{color:var(--muted)}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
-}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  padding:20px;border-radius:15px;
-}
-.card:hover{border-color:var(--purple);box-shadow:0 0 18px #a855f722}
-.game-card{position:relative;min-height:210px}
-.game-card .emoji{font-size:37px;margin-bottom:12px}
-.game-card h3{margin:5px 0 9px}
-.game-card p{font-size:13px;line-height:1.6;color:var(--muted)}
-.tag{
-  display:inline-block;font-size:10px;color:var(--light);
-  border:1px solid #7540a0;padding:5px 8px;border-radius:20px;
-  margin:5px 0 12px;
-}
-.favorite{
-  position:absolute;right:12px;top:12px;padding:5px 9px;
-  background:#24202e;color:#f0abfc;font-size:19px;
-}
-.stats{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:12px;margin:15px 0;
-}
-.stat{
-  padding:17px;background:var(--panel2);border:1px solid var(--border);
-  border-radius:12px;text-align:center;
-}
-.stat strong{display:block;font-size:25px;color:var(--light);margin-bottom:5px}
-.stat small{color:var(--muted)}
-.profile-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.avatar{
-  width:75px;height:75px;border-radius:50%;display:grid;
-  place-items:center;background:#29143c;border:2px solid var(--purple);
-  font-size:37px;
-}
-.progress{
-  width:100%;height:12px;background:#292433;border-radius:20px;overflow:hidden;
-  margin:10px 0;
-}
-.progress-bar{
-  height:100%;width:0;background:linear-gradient(90deg,#9333ea,#d8b4fe);
-  transition:width .3s;
-}
-.task,.achievement,.shop-item{
-  background:var(--panel2);border:1px solid var(--border);
-  padding:15px;border-radius:12px;margin:10px 0;
-}
-.task{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.task.done{border-color:#287c4b}
-.task p,.achievement p,.shop-item p{color:var(--muted);font-size:13px}
-.achievement.locked{opacity:.5}
-.shop-item{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.shop-icon{font-size:32px}
-.shop-item .shop-info{flex:1;min-width:140px}
-input{
-  background:#09090f;border:1px solid #453354;color:white;
-  padding:11px;border-radius:8px;max-width:100%;
-}
-input:focus{outline:1px solid var(--purple)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.center{justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px}
+.card:hover{border-color:var(--purple);box-shadow:0 0 18px #a855f722}
+.game-card{position:relative;min-height:260px;display:flex;flex-direction:column;align-items:flex-start}
+.game-card .emoji{font-size:40px}
+.game-card h3{margin:10px 0}
+.game-card p{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
+.game-card .buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.game-card .btn{font-size:11px;padding:10px}
+.favorite{position:absolute;right:12px;top:12px;padding:5px 10px;background:#292333;color:#f0abfc;font-size:19px}
+.tag{font-size:10px;color:var(--light);border:1px solid #7540a0;padding:5px 8px;border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;text-align:center;padding:17px}
+.stat strong{display:block;color:var(--light);font-size:25px;margin-bottom:5px}
+.stat small{color:var(--muted)}
+.profile-head{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.avatar{width:75px;height:75px;border-radius:50%;display:grid;place-items:center;background:#29143c;border:2px solid var(--purple);font-size:37px}
+.progress{height:12px;background:#292433;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-bar{height:100%;background:linear-gradient(90deg,#9333ea,#d8b4fe);width:0}
+.task,.achievement,.shop-item{background:var(--panel2);border:1px solid var(--border);padding:15px;border-radius:12px;margin:10px 0}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.task p,.achievement p,.shop-item p{color:var(--muted);font-size:13px}
+.done{border-color:#287c4b}
+.locked{opacity:.5}
+.shop-item{display:flex;align-items:center;gap:14px}
+.shop-info{flex:1}
+.shop-icon{font-size:32px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--panel)}
-th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border)}
 th{color:var(--light)}
-footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--border)}
 .notice{font-size:12px;color:var(--muted);line-height:1.6}
-.hidden{display:none!important}
-#toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  background:#261436;border:1px solid var(--purple);color:white;
-  padding:13px 20px;border-radius:12px;z-index:999;
-  display:none;box-shadow:0 0 20px #a855f744;
-}
-@media(max-width:600px){
-  header{justify-content:center}
-  nav{justify-content:center}
-  nav a{padding:8px;font-size:12px}
-  .hero{padding:38px 15px}
-  .task{align-items:flex-start}
-}
+footer{text-align:center;border-top:1px solid var(--border);padding:25px;color:var(--muted)}
+#toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;background:#29143c;border:1px solid var(--purple);padding:14px 20px;border-radius:10px}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:38px 14px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">AYANOKOJI</div>
-  <nav>
-    <a href="#home">Главная</a>
-    <a href="#games">Игры</a>
-    <a href="#profile">Профиль</a>
-    <a href="#tasks">Задания</a>
-    <a href="#shop">Магазин</a>
-    <a href="#leaders">Рейтинг</a>
-  </nav>
-  <button class="secondary" onclick="toggleFullscreen()">⛶ На весь экран</button>
+ <div class="logo">AYANOKOJI</div>
+ <nav>
+  <a href="#home">Главная</a>
+  <a href="#games">Игры</a>
+  <a href="#profile">Профиль</a>
+  <a href="#achievements">Награды</a>
+  <a href="#tasks">Задания</a>
+  <a href="#shop">Магазин</a>
+  <a href="#leaders">Рейтинг</a>
+ </nav>
+ <button class="secondary" onclick="fullscreen()">⛶ Экран</button>
 </header>
 
 <main>
 <section id="home" class="hero">
-  <h1>WELCOME TO <span>AYANOKOJI</span></h1>
-  <p>Твоя игровая платформа. Играй, зарабатывай опыт, открывай достижения и поднимайся в рейтинге.</p>
-  <div class="hero-actions">
-    <a href="#games" class="btn">ИГРАТЬ</a>
-    <a href="#profile" class="btn secondary">МОЙ ПРОФИЛЬ</a>
-  </div>
+ <h1>WELCOME TO <span>AYANOKOJI</span></h1>
+ <p>Твоя игровая платформа. Играй, развивайся, получай награды и становись лучшим.</p>
+ <div class="row center">
+  <a href="#games" class="btn">ОТКРЫТЬ ИГРЫ</a>
+  <a href="#profile" class="btn secondary">МОЙ ПРОФИЛЬ</a>
+ </div>
 </section>
 
 <section>
-  <h2>Твоя <span>статистика</span></h2>
-  <div class="stats">
-    <div class="stat"><strong id="topLevel">1</strong><small>Уровень</small></div>
-    <div class="stat"><strong id="topXP">0</strong><small>Опыт XP</small></div>
-    <div class="stat"><strong id="topCoins">100</strong><small>Монеты</small></div>
-    <div class="stat"><strong id="topAchievements">0</strong><small>Достижения</small></div>
-  </div>
+ <h2>Твоя <span>статистика</span></h2>
+ <div class="stats">
+  <div class="stat"><strong id="topLevel">1</strong><small>Уровень</small></div>
+  <div class="stat"><strong id="topXP">0</strong><small>XP</small></div>
+  <div class="stat"><strong id="topCoins">100</strong><small>Монеты</small></div>
+  <div class="stat"><strong id="topAchievements">0</strong><small>Достижения</small></div>
+ </div>
 </section>
 
 <section id="games">
-  <h2>Игровая <span>библиотека</span></h2>
-  <div class="row" style="margin-bottom:15px">
-    <input id="gameSearch" placeholder="Найти игру..." oninput="searchGames()">
+ <h2>Игровая <span>библиотека</span></h2>
+ <input id="gameSearch" placeholder="🔎 Найти игру..." oninput="searchGames()" style="width:100%;margin-bottom:15px">
+ <div class="grid" id="gameGrid">
+
+  <div class="card game-card" data-name="counter strike 2 cs2">
+   <button class="favorite" onclick="favorite('cs2',this)">♡</button>
+   <div class="emoji">🔫</div><h3>Counter-Strike 2</h3>
+   <p>Тактические сражения и командная игра.</p><span class="tag">SHOOTER</span>
+   <div class="buttons"><a class="btn" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">САЙТ И ИГРА</a></div>
   </div>
-  <div class="grid" id="gameGrid">
-    <div class="card game-card" data-name="counter strike 2 cs2">
-      <button class="favorite" onclick="toggleFavorite('cs2',this)">♡</button>
-      <div class="emoji">🔫</div><h3>Counter-Strike 2</h3>
-      <p>Тактические сражения и командная игра.</p>
-      <span class="tag">ACTION</span><br>
-      <a href="game.html?game=cs2" class="btn">ИГРАТЬ</a>
-    </div>
-    <div class="card game-card" data-name="minecraft">
-      <button class="favorite" onclick="toggleFavorite('minecraft',this)">♡</button>
-      <div class="emoji">⛏️</div><h3>Minecraft</h3>
-      <p>Строй, исследуй и выживай в огромном мире.</p>
-      <span class="tag">SANDBOX</span><br>
-      <a href="game.html?game=minecraft" class="btn">ИГРАТЬ</a>
-    </div>
-    <div class="card game-card" data-name="gta 5 gta v">
-      <button class="favorite" onclick="toggleFavorite('gta',this)">♡</button>
-      <div class="emoji">🚘</div><h3>GTA V</h3>
-      <p>Большой открытый мир и приключения.</p>
-      <span class="tag">OPEN WORLD</span><br>
-      <a href="game.html?game=gta" class="btn">ИГРАТЬ</a>
-    </div>
-    <div class="card game-card" data-name="dota 2">
-      <button class="favorite" onclick="toggleFavorite('dota',this)">♡</button>
-      <div class="emoji">⚔️</div><h3>Dota 2</h3>
-      <p>Стратегия, герои и командные битвы.</p>
-      <span class="tag">STRATEGY</span><br>
-      <a href="game.html?game=dota" class="btn">ИГРАТЬ</a>
-    </div>
-    <div class="card game-card" data-name="valorant">
-      <button class="favorite" onclick="toggleFavorite('valorant',this)">♡</button>
-      <div class="emoji">🎯</div><h3>Valorant</h3>
-      <p>Тактический шутер с уникальными способностями.</p>
-      <span class="tag">SHOOTER</span><br>
-      <a href="game.html?game=valorant" class="btn">ИГРАТЬ</a>
-    </div>
-    <div class="card game-card" data-name="genshin impact геншин">
-      <button class="favorite" onclick="toggleFavorite('genshin',this)">♡</button>
-      <div class="emoji">🌌</div><h3>Genshin Impact</h3>
-      <p>Путешествуй по красивому открытому миру.</p>
-      <span class="tag">ADVENTURE</span><br>
-      <a href="game.html?game=genshin" class="btn">ИГРАТЬ</a>
-    </div>
-    <div class="card game-card" data-name="ayanokouji chess шахматы">
-      <button class="favorite" onclick="toggleFavorite('chess',this)">♡</button>
-      <div class="emoji">♟️</div><h3>AYANOKOJI CHESS</h3>
-      <p>Сразись с искусственным интеллектом и проверь свою стратегию.</p>
-      <span class="tag">STRATEGY</span><br>
-      <a href="chess/" class="btn">ИГРАТЬ</a>
-    </div>
+
+  <div class="card game-card" data-name="minecraft майнкрафт">
+   <button class="favorite" onclick="favorite('minecraft',this)">♡</button>
+   <div class="emoji">⛏️</div><h3>Minecraft</h3>
+   <p>Строй, исследуй и выживай в огромном мире.</p><span class="tag">SANDBOX</span>
+   <div class="buttons"><a class="btn" href="https://www.minecraft.net/ru-ru" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
   </div>
+
+  <div class="card game-card" data-name="gta 5 gta v">
+   <button class="favorite" onclick="favorite('gta',this)">♡</button>
+   <div class="emoji">🚘</div><h3>GTA V</h3>
+   <p>Открытый мир, автомобили и приключения.</p><span class="tag">OPEN WORLD</span>
+   <div class="buttons"><a class="btn" href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
+  </div>
+
+  <div class="card game-card" data-name="dota 2">
+   <button class="favorite" onclick="favorite('dota',this)">♡</button>
+   <div class="emoji">⚔️</div><h3>Dota 2</h3>
+   <p>Герои, стратегия и командные сражения.</p><span class="tag">STRATEGY</span>
+   <div class="buttons"><a class="btn" href="https://www.dota2.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
+  </div>
+
+  <div class="card game-card" data-name="valorant">
+   <button class="favorite" onclick="favorite('valorant',this)">♡</button>
+   <div class="emoji">🎯</div><h3>Valorant</h3>
+   <p>Тактический шутер с уникальными способностями.</p><span class="tag">SHOOTER</span>
+   <div class="buttons"><a class="btn" href="https://playvalorant.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
+  </div>
+
+  <div class="card game-card" data-name="genshin impact геншин">
+   <button class="favorite" onclick="favorite('genshin',this)">♡</button>
+   <div class="emoji">🌌</div><h3>Genshin Impact</h3>
+   <p>Исследуй Тейват, собирай персонажей и открывай тайны мира.</p><span class="tag">ADVENTURE</span>
+   <div class="buttons">
+    <a class="btn" href="https://genshin.hoyoverse.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a>
+    <a class="btn secondary" href="genshin/">ПОРТАЛ GENSHIN</a>
+   </div>
+  </div>
+
+  <div class="card game-card" data-name="roblox роблокс">
+   <button class="favorite" onclick="favorite('roblox',this)">♡</button>
+   <div class="emoji">🎮</div><h3>Roblox</h3>
+   <p>Миллионы игр и миров, созданных игроками.</p><span class="tag">SANDBOX</span>
+   <div class="buttons"><a class="btn" href="https://www.roblox.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
+  </div>
+
+  <div class="card game-card" data-name="ayanokouji chess шахматы">
+   <button class="favorite" onclick="favorite('chess',this)">♡</button>
+   <div class="emoji">♟️</div><h3>AYANOKOJI CHESS</h3>
+   <p>Сразись с искусственным интеллектом в шахматах.</p><span class="tag">STRATEGY</span>
+   <div class="buttons"><a class="btn" href="chess/">ИГРАТЬ</a></div>
+  </div>
+
+ </div>
 </section>
 
 <section id="profile">
-  <h2>Личный <span>кабинет</span></h2>
-  <div class="card">
-    <div class="profile-head">
-      <div class="avatar" id="profileAvatar">👤</div>
-      <div>
-        <h3 id="profileName">Игрок</h3>
-        <p class="muted" id="profileLevel">Уровень 1</p>
-      </div>
-    </div>
-    <div class="row" style="margin-top:20px">
-      <input id="nicknameInput" maxlength="20" placeholder="Твой никнейм">
-      <button onclick="changeNickname()">Сохранить ник</button>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <label for="avatarSelect">Аватар:</label>
-      <select id="avatarSelect" onchange="changeAvatar()" style="background:#09090f;color:white;padding:10px;border-radius:8px">
-        <option>👤</option><option>😎</option><option>🦊</option>
-        <option>🐺</option><option>👑</option><option>🎭</option>
-        <option>⚡</option><option>🐉</option>
-      </select>
-    </div>
-    <div style="margin-top:22px">
-      <div class="row" style="justify-content:space-between">
-        <b id="xpLabel">0 / 100 XP</b>
-        <span class="muted" id="nextLevel">До следующего уровня: 100 XP</span>
-      </div>
-      <div class="progress"><div class="progress-bar" id="xpBar"></div></div>
-    </div>
-    <div class="stats">
-      <div class="stat"><strong id="profileXP">0</strong><small>Всего XP</small></div>
-      <div class="stat"><strong id="profileCoins">100</strong><small>Монеты</small></div>
-      <div class="stat"><strong id="profileGames">0</strong><small>Игровые действия</small></div>
-    </div>
-    <button onclick="claimActivityXP()">Получить XP за активность</button>
+ <h2>Личный <span>кабинет</span></h2>
+ <div class="card">
+  <div class="profile-head">
+   <div class="avatar" id="avatar">👤</div>
+   <div><h3 id="playerName">Игрок</h3><p class="notice" id="playerLevel">Уровень 1</p></div>
   </div>
+  <div class="row" style="margin-top:18px">
+   <input id="nickname" maxlength="20" placeholder="Твой никнейм">
+   <button onclick="changeName()">Сохранить имя</button>
+  </div>
+  <div class="row" style="margin-top:12px">
+   <label>Аватар:</label>
+   <select id="avatarChoice" onchange="changeAvatar()">
+    <option>👤</option><option>😎</option><option>🦊</option><option>🐺</option><option>👑</option><option>🎭</option><option>⚡</option><option>🐉</option>
+   </select>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:20px">
+   <b id="xpLabel">0 / 100 XP</b><span class="notice" id="xpRemaining"></span>
+  </div>
+  <div class="progress"><div class="progress-bar" id="xpBar"></div></div>
+  <div class="stats">
+   <div class="stat"><strong id="profileXP">0</strong><small>XP</small></div>
+   <div class="stat"><strong id="profileCoins">100</strong><small>Монеты</small></div>
+   <div class="stat"><strong id="profileActions">0</strong><small>Действия</small></div>
+  </div>
+  <button onclick="dailyActivity()">Получить ежедневную награду</button>
+ </div>
 </section>
 
 <section id="achievements">
-  <h2>Мои <span>достижения</span></h2>
-  <div id="achievementList"></div>
+ <h2>Мои <span>достижения</span></h2>
+ <div id="achievementList"></div>
 </section>
 
 <section id="tasks">
-  <h2>Ежедневные <span>задания</span></h2>
-  <p class="muted">Выполняй задания, получай опыт и монеты. Задания обновляются каждый день.</p>
-  <div id="taskList"></div>
+ <h2>Ежедневные <span>задания</span></h2>
+ <p class="notice">Выполняй задания и получай XP и монеты.</p>
+ <div id="taskList"></div>
 </section>
 
 <section id="shop">
-  <h2>Игровой <span>магазин</span></h2>
-  <p class="muted">Покупай оформление профиля за монеты.</p>
-  <div id="shopList" class="grid"></div>
+ <h2>Игровой <span>магазин</span></h2>
+ <p class="notice">Покупай аватары за заработанные монеты.</p>
+ <div class="grid" id="shopList"></div>
 </section>
 
 <section id="leaders">
-  <h2>Таблица <span>лидеров</span></h2>
-  <div class="card">
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Место</th><th>Игрок</th><th>Уровень</th><th>XP</th></tr></thead>
-        <tbody id="leaderboard"></tbody>
-      </table>
-    </div>
-    <p class="notice">Сейчас это локальный рейтинг на данном устройстве. Для общего рейтинга всех пользователей понадобится сервер.</p>
-  </div>
+ <h2>Таблица <span>лидеров</span></h2>
+ <div class="card table-wrap">
+  <table><thead><tr><th>Место</th><th>Игрок</th><th>Уровень</th><th>XP</th></tr></thead>
+  <tbody id="leaderboard"></tbody></table>
+  <p class="notice">Пока рейтинг локальный. Для общего рейтинга всех пользователей потребуется сервер.</p>
+ </div>
 </section>
 </main>
 
-<footer>
-  <div class="logo">AYANOKOJI</div>
-  <p>Gaming Platform © 2026</p>
-  <p class="notice">Играй. Развивайся. Побеждай.</p>
-</footer>
-
+<footer><div class="logo">AYANOKOJI</div><p>Gaming Platform © 2026</p></footer>
 <div id="toast"></div>
 
 <script>
-const SAVE_KEY = "ayanokouji_platform_v1";
-
-const defaultData = {
-  name:"Игрок",
-  avatar:"👤",
-  xp:0,
-  coins:100,
-  games:0,
-  achievements:[],
-  completedTasks:[],
-  taskDate:"",
-  purchases:[],
-  favorites:[],
-  activityClaimDate:""
+const KEY="ayanokouji_platform_v2";
+const initial={
+ name:"Игрок",avatar:"👤",xp:0,coins:100,actions:0,
+ achievements:[],completed:[],taskDate:"",
+ purchases:[],favorites:[],activityDate:""
 };
+let data;
+try{data={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")}}
+catch(e){data={...initial}}
 
-let data = loadData();
-
-function loadData(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-    return saved ? {...defaultData,...saved} : {...defaultData};
-  }catch(e){
-    return {...defaultData};
-  }
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function level(){return Math.floor(data.xp/100)+1}
+function progress(){return data.xp%100}
+function toast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display="none",2500);
 }
-
-function saveData(){
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+function addXP(n,reason){
+ data.xp+=n;data.coins+=Math.floor(n/5);data.actions++;
+ checkAchievements();save();render();
+ toast("+"+n+" XP — "+reason);
 }
-
-function level(){
-  return Math.floor(data.xp/100)+1;
+function changeName(){
+ const n=document.getElementById("nickname").value.trim();
+ if(!n){toast("Введи имя");return}
+ data.name=n.slice(0,20);
+ save();render();toast("Имя сохранено");
 }
-
-function xpInLevel(){
-  return data.xp%100;
-}
-
-function notify(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.style.display="block";
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.style.display="none",2500);
-}
-
-function addXP(amount,reason){
-  data.xp+=amount;
-  data.coins+=Math.max(1,Math.floor(amount/5));
-  data.games++;
-  notify("+"+amount+" XP · "+reason);
-  checkAchievements();
-  saveData();
-  renderAll();
-}
-
-function changeNickname(){
-  const value=document.getElementById("nicknameInput").value.trim();
-  if(!value){notify("Введи никнейм");return;}
-  data.name=value.slice(0,20);
-  saveData();renderAll();notify("Никнейм сохранён");
-}
-
 function changeAvatar(){
-  data.avatar=document.getElementById("avatarSelect").value;
-  saveData();renderAll();notify("Аватар изменён");
+ data.avatar=document.getElementById("avatarChoice").value;
+ save();render();toast("Аватар изменён");
 }
-
-function claimActivityXP(){
-  const today=new Date().toLocaleDateString("en-CA");
-  if(data.activityClaimDate===today){
-    notify("Сегодня ты уже получил награду");
-    return;
-  }
-  data.activityClaimDate=today;
-  data.xp+=10;
-  data.coins+=5;
-  checkAchievements();
-  saveData();renderAll();
-  notify("+10 XP и +5 монет за активность!");
+function dailyActivity(){
+ const today=new Date().toLocaleDateString("en-CA");
+ if(data.activityDate===today){toast("Награда уже получена сегодня");return}
+ data.activityDate=today;data.xp+=10;data.coins+=5;
+ checkAchievements();save();render();toast("+10 XP и +5 монет!");
 }
-
 const achievements=[
-  {id:"first",name:"Первый шаг",desc:"Получи первые 10 XP",icon:"🌟",check:()=>data.xp>=10},
-  {id:"level5",name:"Новичок",desc:"Достигни 5 уровня",icon:"🎖️",check:()=>level()>=5},
-  {id:"level10",name:"Мастер",desc:"Достигни 10 уровня",icon:"👑",check:()=>level()>=10},
-  {id:"coins500",name:"Богач",desc:"Собери 500 монет",icon:"💰",check:()=>data.coins>=500},
-  {id:"actions10",name:"Активный игрок",desc:"Выполни 10 игровых действий",icon:"🎮",check:()=>data.games>=10},
-  {id:"tasks3",name:"Исполнитель",desc:"Выполни 3 ежедневных задания",icon:"📜",check:()=>data.completedTasks.length>=3},
-  {id:"shop",name:"Покупатель",desc:"Купи первый предмет",icon:"🛒",check:()=>data.purchases.length>=1}
+ {id:"first",name:"Первый шаг",desc:"Получи 10 XP",icon:"🌟",test:()=>data.xp>=10},
+ {id:"level5",name:"Новичок",desc:"Достигни 5 уровня",icon:"🎖️",test:()=>level()>=5},
+ {id:"level10",name:"Мастер",desc:"Достигни 10 уровня",icon:"👑",test:()=>level()>=10},
+ {id:"rich",name:"Богач",desc:"Собери 500 монет",icon:"💰",test:()=>data.coins>=500},
+ {id:"active",name:"Активный игрок",desc:"Сделай 10 действий",icon:"🎮",test:()=>data.actions>=10},
+ {id:"tasks",name:"Исполнитель",desc:"Выполни 3 задания",icon:"📜",test:()=>data.completed.length>=3},
+ {id:"buyer",name:"Покупатель",desc:"Купи предмет в магазине",icon:"🛒",test:()=>data.purchases.length>0}
 ];
-
 function checkAchievements(){
-  achievements.forEach(a=>{
-    if(a.check()&&!data.achievements.includes(a.id)){
-      data.achievements.push(a.id);
-      data.coins+=20;
-      notify("Новое достижение: "+a.name+"! +20 монет");
-    }
-  });
+ achievements.forEach(a=>{
+  if(a.test()&&!data.achievements.includes(a.id)){
+   data.achievements.push(a.id);data.coins+=20;
+   toast("Достижение: "+a.name+"! +20 монет");
+  }
+ });
 }
-
 function renderAchievements(){
-  const el=document.getElementById("achievementList");
-  el.innerHTML="";
-  achievements.forEach(a=>{
-    const unlocked=data.achievements.includes(a.id);
-    el.innerHTML+=`
-      <div class="achievement ${unlocked?"":"locked"}">
-        <div class="row">
-          <span style="font-size:28px">${a.icon}</span>
-          <div>
-            <b>${a.name}</b>
-            <p>${a.desc}</p>
-          </div>
-          <span style="margin-left:auto">${unlocked?"✅ Получено":"🔒 Закрыто"}</span>
-        </div>
-      </div>`;
-  });
+ document.getElementById("achievementList").innerHTML=achievements.map(a=>{
+  const ok=data.achievements.includes(a.id);
+  return `<div class="achievement ${ok?"":"locked"}"><b>${a.icon} ${a.name}</b><p>${a.desc}</p>${ok?"✅ Получено":"🔒 Не открыто"}</div>`;
+ }).join("");
 }
-
-const dailyTasks=[
-  {id:"visit",name:"Будь активным",desc:"Получи 10 XP за активность",reward:20,coins:10},
-  {id:"action",name:"Игровой опыт",desc:"Получи XP за игровое действие",reward:15,coins:8},
-  {id:"profile",name:"Настрой профиль",desc:"Сохрани свой никнейм",reward:10,coins:5}
+const tasks=[
+ {id:"active",name:"Будь активным",desc:"Получи ежедневную награду активности",xp:20,coins:10},
+ {id:"play",name:"Игровой опыт",desc:"Получи XP за игровое действие",xp:15,coins:8},
+ {id:"name",name:"Настрой профиль",desc:"Сохрани свой никнейм",xp:10,coins:5}
 ];
-
-function resetDailyTasks(){
-  const today=new Date().toLocaleDateString("en-CA");
-  if(data.taskDate!==today){
-    data.taskDate=today;
-    data.completedTasks=[];
-    saveData();
-  }
+function resetTasks(){
+ const today=new Date().toLocaleDateString("en-CA");
+ if(data.taskDate!==today){data.taskDate=today;data.completed=[];save()}
 }
-
 function completeTask(id){
-  if(data.completedTasks.includes(id)){notify("Задание уже выполнено");return;}
-  const task=dailyTasks.find(t=>t.id===id);
-  if(!task)return;
-  data.completedTasks.push(id);
-  data.xp+=task.reward;
-  data.coins+=task.coins;
-  checkAchievements();
-  saveData();renderAll();
-  notify("Задание выполнено! +"+task.reward+" XP");
+ if(data.completed.includes(id)){toast("Уже выполнено");return}
+ const t=tasks.find(x=>x.id===id);if(!t)return;
+ data.completed.push(id);data.xp+=t.xp;data.coins+=t.coins;
+ checkAchievements();save();render();toast("Задание выполнено!");
 }
-
 function renderTasks(){
-  const el=document.getElementById("taskList");
-  el.innerHTML="";
-  dailyTasks.forEach(t=>{
-    const done=data.completedTasks.includes(t.id);
-    el.innerHTML+=`
-      <div class="task ${done?"done":""}">
-        <div>
-          <b>${t.name}</b>
-          <p>${t.desc}</p>
-          <small class="muted">Награда: ${t.reward} XP и ${t.coins} монет</small>
-        </div>
-        <button ${done?"disabled":""} onclick="completeTask('${t.id}')">
-          ${done?"Выполнено":"Забрать"}
-        </button>
-      </div>`;
-  });
+ document.getElementById("taskList").innerHTML=tasks.map(t=>{
+  const done=data.completed.includes(t.id);
+  return `<div class="task ${done?"done":""}"><div><b>${t.name}</b><p>${t.desc}</p><small>Награда: ${t.xp} XP и ${t.coins} монет</small></div><button ${done?"disabled":""} onclick="completeTask('${t.id}')">${done?"Выполнено":"Забрать"}</button></div>`;
+ }).join("");
 }
-
-const shopItems=[
-  {id:"fox",name:"Аватар Лиса",icon:"🦊",price:50,kind:"avatar",value:"🦊"},
-  {id:"wolf",name:"Аватар Волка",icon:"🐺",price:75,kind:"avatar",value:"🐺"},
-  {id:"king",name:"Аватар Короля",icon:"👑",price:120,kind:"avatar",value:"👑"},
-  {id:"dragon",name:"Аватар Дракона",icon:"🐉",price:150,kind:"avatar",value:"🐉"},
-  {id:"mask",name:"Аватар Маска",icon:"🎭",price:90,kind:"avatar",value:"🎭"}
+const items=[
+ {id:"fox",name:"Лис",icon:"🦊",price:50},
+ {id:"wolf",name:"Волк",icon:"🐺",price:75},
+ {id:"king",name:"Король",icon:"👑",price:120},
+ {id:"dragon",name:"Дракон",icon:"🐉",price:150},
+ {id:"mask",name:"Маска",icon:"🎭",price:90}
 ];
-
-function buyItem(id){
-  const item=shopItems.find(x=>x.id===id);
-  if(!item)return;
-  if(data.purchases.includes(id)){notify("Этот предмет уже куплен");return;}
-  if(data.coins<item.price){notify("Недостаточно монет");return;}
-  data.coins-=item.price;
-  data.purchases.push(id);
-  data.avatar=item.value;
-  checkAchievements();
-  saveData();renderAll();
-  notify("Покупка успешна!");
+function buy(id){
+ const item=items.find(x=>x.id===id);if(!item)return;
+ if(data.purchases.includes(id)){toast("Уже куплено");return}
+ if(data.coins<item.price){toast("Недостаточно монет");return}
+ data.coins-=item.price;data.purchases.push(id);data.avatar=item.icon;
+ checkAchievements();save();render();toast("Покупка успешна!");
 }
-
 function renderShop(){
-  const el=document.getElementById("shopList");
-  el.innerHTML="";
-  shopItems.forEach(item=>{
-    const bought=data.purchases.includes(item.id);
-    el.innerHTML+=`
-      <div class="shop-item">
-        <div class="shop-icon">${item.icon}</div>
-        <div class="shop-info">
-          <b>${item.name}</b>
-          <p>Цена: ${item.price} монет</p>
-        </div>
-        <button ${bought?"disabled":""} onclick="buyItem('${item.id}')">
-          ${bought?"Куплено":"Купить"}
-        </button>
-      </div>`;
-  });
+ document.getElementById("shopList").innerHTML=items.map(i=>{
+  const bought=data.purchases.includes(i.id);
+  return `<div class="shop-item"><span class="shop-icon">${i.icon}</span><div class="shop-info"><b>${i.name}</b><p>${i.price} монет</p></div><button ${bought?"disabled":""} onclick="buy('${i.id}')">${bought?"Куплено":"Купить"}</button></div>`;
+ }).join("");
 }
-
-function renderLeaderboard(){
-  const el=document.getElementById("leaderboard");
-  el.innerHTML=`
-    <tr>
-      <td>🥇 1</td>
-      <td>${escapeHTML(data.name)} (Ты)</td>
-      <td>${level()}</td>
-      <td>${data.xp}</td>
-    </tr>`;
-}
-
-function escapeHTML(str){
-  return String(str).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
 function renderProfile(){
-  document.getElementById("profileName").textContent=data.name;
-  document.getElementById("profileAvatar").textContent=data.avatar;
-  document.getElementById("profileLevel").textContent="Уровень "+level();
-  document.getElementById("profileXP").textContent=data.xp;
-  document.getElementById("profileCoins").textContent=data.coins;
-  document.getElementById("profileGames").textContent=data.games;
-  document.getElementById("topLevel").textContent=level();
-  document.getElementById("topXP").textContent=data.xp;
-  document.getElementById("topCoins").textContent=data.coins;
-  document.getElementById("topAchievements").textContent=data.achievements.length;
-  document.getElementById("xpLabel").textContent=xpInLevel()+" / 100 XP";
-  document.getElementById("nextLevel").textContent="До следующего уровня: "+(100-xpInLevel())+" XP";
-  document.getElementById("xpBar").style.width=xpInLevel()+"%";
-  document.getElementById("nicknameInput").value=data.name;
-  document.getElementById("avatarSelect").value=data.avatar;
+ const l=level(),p=progress();
+ document.getElementById("playerName").textContent=data.name;
+ document.getElementById("avatar").textContent=data.avatar;
+ document.getElementById("playerLevel").textContent="Уровень "+l;
+ document.getElementById("nickname").value=data.name;
+ document.getElementById("avatarChoice").value=data.avatar;
+ document.getElementById("xpLabel").textContent=p+" / 100 XP";
+ document.getElementById("xpRemaining").textContent="До уровня: "+(100-p)+" XP";
+ document.getElementById("xpBar").style.width=p+"%";
+ document.getElementById("profileXP").textContent=data.xp;
+ document.getElementById("profileCoins").textContent=data.coins;
+ document.getElementById("profileActions").textContent=data.actions;
+ document.getElementById("topLevel").textContent=l;
+ document.getElementById("topXP").textContent=data.xp;
+ document.getElementById("topCoins").textContent=data.coins;
+ document.getElementById("topAchievements").textContent=data.achievements.length;
 }
-
-function renderAll(){
-  renderProfile();
-  renderAchievements();
-  renderTasks();
-  renderShop();
-  renderLeaderboard();
+function renderLeaderboard(){
+ document.getElementById("leaderboard").innerHTML=
+ `<tr><td>🥇 1</td><td>${escapeHTML(data.name)} (Ты)</td><td>${level()}</td><td>${data.xp}</td></tr>`;
 }
-
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function render(){
+ renderProfile();renderAchievements();renderTasks();renderShop();renderLeaderboard();
+}
 function searchGames(){
-  const q=document.getElementById("gameSearch").value.toLowerCase();
-  document.querySelectorAll(".game-card").forEach(card=>{
-    card.style.display=card.dataset.name.includes(q)?"":"none";
-  });
+ const q=document.getElementById("gameSearch").value.toLowerCase();
+ document.querySelectorAll(".game-card").forEach(c=>{
+  c.style.display=c.dataset.name.includes(q)?"":"none";
+ });
 }
-
-function toggleFavorite(id,button){
-  if(data.favorites.includes(id)){
-    data.favorites=data.favorites.filter(x=>x!==id);
-    button.textContent="♡";
-  }else{
-    data.favorites.push(id);
-    button.textContent="♥";
-  }
-  saveData();
+function favorite(id,btn){
+ if(data.favorites.includes(id)){
+  data.favorites=data.favorites.filter(x=>x!==id);btn.textContent="♡";
+ }else{data.favorites.push(id);btn.textContent="♥"}
+ save();
 }
-
 function restoreFavorites(){
-  document.querySelectorAll(".game-card .favorite").forEach(btn=>{
-    const id=btn.getAttribute("onclick").match(/'([^']+)'/)[1];
-    if(data.favorites.includes(id))btn.textContent="♥";
-  });
+ document.querySelectorAll(".game-card .favorite").forEach(btn=>{
+  const match=btn.getAttribute("onclick").match(/'([^']+)'/);
+  if(match&&data.favorites.includes(match[1]))btn.textContent="♥";
+ });
 }
-
-function toggleFullscreen(){
-  if(!document.fullscreenElement){
-    document.documentElement.requestFullscreen?.().catch(()=>notify("Полноэкранный режим недоступен"));
-  }else{
-    document.exitFullscreen?.();
-  }
+function fullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.().catch(()=>toast("Полный экран недоступен"));
+ }else{document.exitFullscreen?.()}
 }
-
-resetDailyTasks();
-checkAchievements();
-renderAll();
-restoreFavorites();
+resetTasks();checkAchievements();render();restoreFavorites();
 </script>
 </body>
 </html>
