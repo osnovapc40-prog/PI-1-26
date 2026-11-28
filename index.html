@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAME ZONE — Игровой мир</title>
+
+    <title>CAME ZONE — Игровой мир</title>
+
+    <meta name="description" content="CAME ZONE — мир популярных компьютерных игр.">
+
     <style>
         * {
             margin: 0;
@@ -12,10 +16,15 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: #0b0b14;
             color: white;
             font-family: Arial, sans-serif;
+            min-height: 100vh;
         }
 
         header {
@@ -24,6 +33,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .logo {
@@ -36,6 +47,11 @@
             color: white;
             text-decoration: none;
             margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #c084fc;
         }
 
         .hero {
@@ -62,6 +78,12 @@
             padding: 14px 28px;
             border-radius: 8px;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #a855f7;
+            transform: translateY(-3px);
         }
 
         .games {
@@ -75,7 +97,10 @@
 
         .game-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(200px, 1fr)
+            );
             gap: 20px;
         }
 
@@ -84,6 +109,18 @@
             padding: 25px;
             border-radius: 12px;
             text-align: center;
+            border: 1px solid #292940;
+            transition: 0.3s;
+        }
+
+        .game:hover {
+            transform: translateY(-7px);
+            border-color: #9333ea;
+            box-shadow: 0 5px 25px rgba(147, 51, 234, 0.2);
+        }
+
+        .game-icon {
+            font-size: 50px;
         }
 
         .game h3 {
@@ -93,6 +130,7 @@
 
         .game p {
             color: #bbbbcc;
+            line-height: 1.5;
         }
 
         footer {
@@ -100,57 +138,124 @@
             padding: 25px;
             background: #151522;
             color: #999;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 10px;
+            }
+
+            .hero {
+                padding: 70px 15px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .games {
+                padding: 35px 5%;
+            }
         }
     </style>
 </head>
+
 <body>
 
+    <!-- ШАПКА САЙТА -->
+
     <header>
-        <div class="logo">🎮 GAME ZONE</div>
+        <div class="logo">🎮 CAME ZONE</div>
+
         <nav>
             <a href="#home">Главная</a>
             <a href="#games">Игры</a>
         </nav>
     </header>
 
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
     <section class="hero" id="home">
+
         <h1>МИР ИГР НАЧИНАЕТСЯ ЗДЕСЬ!</h1>
-        <p>Добро пожаловать в GAME ZONE — мир развлечений и игр.</p>
-        <a href="#games" class="btn">Смотреть игры</a>
+
+        <p>
+            Добро пожаловать в CAME ZONE —
+            мир развлечений и компьютерных игр.
+        </p>
+
+        <a href="#games" class="btn">
+            Смотреть игры
+        </a>
+
     </section>
 
+    <!-- СПИСОК ИГР -->
+
     <section class="games" id="games">
+
         <h2>🔥 Популярные игры</h2>
 
         <div class="game-list">
+
             <div class="game">
-                <div style="font-size:50px;">🎯</div>
+                <div class="game-icon">🎯</div>
+
                 <h3>Counter-Strike 2</h3>
-                <p>Мир командных сражений.</p>
+
+                <p>
+                    Мир командных сражений.
+                </p>
             </div>
 
             <div class="game">
-                <div style="font-size:50px;">⛏️</div>
+                <div class="game-icon">⛏️</div>
+
                 <h3>Minecraft</h3>
-                <p>Строй свой собственный мир.</p>
+
+                <p>
+                    Строй свой собственный мир.
+                </p>
             </div>
 
             <div class="game">
-                <div style="font-size:50px;">🚗</div>
+                <div class="game-icon">🚗</div>
+
                 <h3>GTA V</h3>
-                <p>Большой открытый мир.</p>
+
+                <p>
+                    Большой открытый мир.
+                </p>
             </div>
 
             <div class="game">
-                <div style="font-size:50px;">⚔️</div>
+                <div class="game-icon">⚔️</div>
+
                 <h3>Dota 2</h3>
-                <p>Стань легендой сражений.</p>
+
+                <p>
+                    Стань легендой сражений.
+                </p>
             </div>
+
         </div>
+
     </section>
 
+    <!-- ПОДВАЛ -->
+
     <footer>
-        © 2026 GAME ZONE. Все права защищены.
+        © 2026 CAME ZONE. Все права защищены.
     </footer>
 
 </body>
