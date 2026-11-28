@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,231 +6,309 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AYANOKOJI CHESS</title>
 <style>
-:root{--bg:#050914;--panel:#0b1426;--blue:#00bfff;--cyan:#00e5ff;--text:#eaf7ff;--muted:#91a8bd}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#102442 0,#050914 55%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{text-align:center;padding:22px 12px 12px}
-h1{margin:0;color:#fff;letter-spacing:3px;text-shadow:0 0 12px var(--cyan)}
-header p{color:var(--muted);margin:8px 0}
-main{width:min(1100px,96%);margin:14px auto 35px;display:grid;grid-template-columns:minmax(280px,620px) minmax(240px,1fr);gap:18px;align-items:start}
-.panel{background:linear-gradient(145deg,#0c1a30,#080f1e);border:1px solid #12466a;border-radius:14px;padding:15px;box-shadow:0 0 22px #001d35}
-#board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:3px solid #087ca8;border-radius:5px;overflow:hidden;box-shadow:0 0 22px #007da966}
-.square{border:0;padding:0;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(25px,6.3vw,62px);line-height:1}
-.light{background:#c8dceb}.dark{background:#24506d}
-.square.selected{background:#20a9d1!important;box-shadow:inset 0 0 0 4px #e9fcff}
-.square.last{background:#6d9b50}
-.square .dot{position:absolute;width:23%;height:23%;border-radius:50%;background:#062b39aa}
-.square.capture:after{content:"";position:absolute;inset:4px;border:4px solid #ffcf5a;border-radius:50%}
-.white-piece{color:#fff;text-shadow:0 2px 2px #14202b,0 0 3px #14202b}
-.black-piece{color:#101820;text-shadow:0 1px 1px #fff8}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
-label{font-size:13px;color:var(--muted);display:block;margin-bottom:5px}
-select,button{font:inherit}
-select{width:100%;padding:10px;background:#071323;color:var(--text);border:1px solid #17618a;border-radius:8px}
-button.action{border:1px solid #087ca8;border-radius:8px;padding:11px;background:#09243a;color:#eafaff;cursor:pointer}
-button.action:hover{background:#104363}
-button:disabled{opacity:.45;cursor:not-allowed}
-#status{padding:12px;border-radius:8px;background:#071323;border:1px solid #16496b;margin:12px 0;font-weight:bold}
-#moves{height:230px;overflow:auto;background:#071323;border:1px solid #16496b;border-radius:8px;padding:10px;font-size:14px;line-height:1.8}
-.move-row{display:grid;grid-template-columns:35px 1fr 1fr;gap:6px}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-#thinking{color:var(--cyan);min-height:20px;margin:8px 0}
-footer{text-align:center;color:#6f8ba3;font-size:12px;padding:0 12px 24px}
-@media(max-width:760px){main{grid-template-columns:1fr}.panel{padding:10px}.square{font-size:clamp(27px,10vw,54px)}}
+body{margin:0;background:#050914;color:#eaf5ff;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:18px}
+main{width:min(100%,720px)}
+h1{text-align:center;letter-spacing:4px;color:#50cfff;text-shadow:0 0 16px #008cff;margin:8px 0}
+.sub{text-align:center;color:#91a9c5;margin-bottom:18px}
+.panel{background:#0b1425;border:1px solid #164b78;border-radius:14px;padding:14px;box-shadow:0 0 24px #0077bb22}
+.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+select,button{background:#101f35;color:#eaf5ff;border:1px solid #2475a8;border-radius:8px;padding:10px;font-size:14px}
+button{cursor:pointer}
+button:hover{background:#15375a}
+#status{text-align:center;min-height:26px;color:#67d8ff;margin:8px}
+#board{
+ width:min(92vw,560px);
+ height:auto;
+ aspect-ratio:1/1;
+ margin:12px auto;
+ display:grid;
+ grid-template-columns:repeat(8,minmax(0,1fr));
+ grid-template-rows:repeat(8,minmax(0,1fr));
+ border:3px solid #168bd0;
+ box-shadow:0 0 20px #008cff55;
+}
+.sq{
+ width:100%;height:100%;
+ min-width:0;min-height:0;
+ border:0;border-radius:0;padding:0;
+ display:flex;align-items:center;justify-content:center;
+ font-family:"DejaVu Sans",Arial;
+ font-size:clamp(25px,7vw,52px);
+ position:relative;
+}
+.light{background:#c5d9e8;color:#111}
+.dark{background:#31536d;color:#fff}
+.sq.sel{outline:4px solid #20dfff;outline-offset:-4px}
+.sq.move:after{content:"";width:24%;height:24%;border-radius:50%;background:#1affb5aa;position:absolute}
+.sq.capture:after{content:"";position:absolute;inset:4px;border:4px solid #ff5577;border-radius:50%}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a9c6df;font-size:14px}
+.moves{background:#07101e;border-radius:8px;padding:10px;min-height:42px;max-height:130px;overflow:auto;color:#c5e6ff;line-height:1.7}
+.note{text-align:center;color:#7795b3;font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
-<header>
-  <h1>AYANOKOJI CHESS</h1>
-  <p>NEON EDITION · ИГРА ПРОТИВ БОТА</p>
-</header>
 <main>
-  <section class="panel">
-    <div id="board" aria-label="Шахматная доска"></div>
-  </section>
-  <aside class="panel">
-    <div class="controls">
-      <div><label for="difficulty">Сложность бота</label>
-        <select id="difficulty"><option value="1">Лёгкая</option><option value="2" selected>Средняя</option><option value="3">Сложная</option></select>
-      </div>
-      <div><label for="color">Твои фигуры</label>
-        <select id="color"><option value="w">Белые</option><option value="b">Чёрные</option></select>
-      </div>
-    </div>
-    <div id="status">Загружаем шахматы…</div>
-    <div id="thinking"></div>
-    <div class="controls">
-      <button class="action" id="newGame">Новая партия</button>
-      <button class="action" id="undo">Отменить ход</button>
-    </div>
-    <h3>История ходов</h3>
-    <div id="moves">Пока ходов нет.</div>
-    <p class="muted">Выбери свою фигуру, затем клетку, куда хочешь её передвинуть. При превращении пешки автоматически выбирается ферзь.</p>
-    <p class="muted">Подсказка: для работы игры требуется интернет, чтобы загрузить шахматную библиотеку.</p>
-  </aside>
+<h1>AYANOKOJI CHESS</h1>
+<div class="sub">NEON CHESS • ИГРА ПРОТИВ БОТА</div>
+<section class="panel">
+<div class="controls">
+<label>Сложность:
+<select id="level">
+<option value="1">Лёгкая</option>
+<option value="2" selected>Средняя</option>
+<option value="3">Сложная</option>
+</select>
+</label>
+<label>Ваш цвет:
+<select id="side">
+<option value="w">Белые</option>
+<option value="b">Чёрные</option>
+</select>
+</label>
+<button id="new">Новая партия</button>
+<button id="undo">Отменить ход</button>
+</div>
+<div id="status">Загрузка игры…</div>
+<div id="board"></div>
+<div class="info">
+<span id="turn">Ход: белые</span>
+<span id="count">Ходов: 0</span>
+</div>
+<h3>История ходов</h3>
+<div class="moves" id="history">Партия ещё не началась.</div>
+</section>
+<div class="note">Автономная версия: не требует внешних шахматных библиотек.</div>
 </main>
-<footer>AYANOKOJI CHESS · Локальная игра против компьютера</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js"></script>
 <script>
-(() => {
-  const boardEl = document.getElementById('board');
-  const statusEl = document.getElementById('status');
-  const movesEl = document.getElementById('moves');
-  const thinkingEl = document.getElementById('thinking');
-  const difficultyEl = document.getElementById('difficulty');
-  const colorEl = document.getElementById('color');
-  const undoBtn = document.getElementById('undo');
-  const glyph = {w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
-  const values = {p:100,n:320,b:330,r:500,q:900,k:20000};
-  let game, selected=null, legalTargets=[], human='w', bot='b', lastMove=null, thinking=false;
-
-  function startGame(){
-    game = new Chess();
-    human = colorEl.value;
-    bot = human === 'w' ? 'b' : 'w';
-    selected=null; legalTargets=[]; lastMove=null; thinking=false;
-    thinkingEl.textContent='';
-    render();
-    if(bot==='w') setTimeout(botMove,250);
+const W='w',B='b',vals={p:100,n:320,b:330,r:500,q:900,k:20000};
+let board,turn,castle,ep,selected=null,legal=[],history=[],records=[],human='w',gameOver=false;
+const $=id=>document.getElementById(id);
+const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+const clone=s=>({b:s.b.slice(),turn:s.turn,castle:{...s.castle},ep:s.ep,half:s.half,full:s.full});
+function initial(){
+ let a=Array(64).fill(null),back='rnbqkbnr';
+ for(let f=0;f<8;f++){
+  a[f]=B+back[f];a[8+f]=B+'p';
+  a[48+f]=W+'p';a[56+f]=W+back[f];
+ }
+ return {b:a,turn:W,castle:{K:true,Q:true,k:true,q:true},ep:null,half:0,full:1};
+}
+function fresh(){
+ board=initial();turn=W;history=[];records=[];
+ selected=null;legal=[];gameOver=false;human=$('side').value;
+ render();
+ if(human===B)setTimeout(botMove,250);
+}
+function xy(i){return [Math.floor(i/8),i%8]}
+function idx(r,f){return r*8+f}
+function inside(r,f){return r>=0&&r<8&&f>=0&&f<8}
+function attacked(s,sq,by){
+ let [r,f]=xy(sq),a=s.b;
+ let pr=by===W?1:-1;
+ for(let df of [-1,1]){
+  let rr=r+pr,ff=f+df;
+  if(inside(rr,ff)&&a[idx(rr,ff)]===by+'p')return true;
+ }
+ for(let [dr,df] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){
+  let rr=r+dr,ff=f+df;
+  if(inside(rr,ff)&&a[idx(rr,ff)]===by+'n')return true;
+ }
+ for(let [dr,df] of [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]){
+  let rr=r+dr,ff=f+df;
+  if(!inside(rr,ff))continue;
+  let step=1;
+  while(inside(rr,ff)){
+   let p=a[idx(rr,ff)];
+   if(p){
+    if(p[0]===by&&(p[1]==='q'||(step===1&&p[1]==='k')||
+      (dr!==0&&df!==0&&p[1]==='b')||
+      ((dr===0||df===0)&&p[1]==='r')))return true;
+    break;
+   }
+   rr+=dr;ff+=df;step++;
   }
-  function squareName(row,col){return 'abcdefgh'[col]+(8-row);}
-  function render(){
-    boardEl.innerHTML='';
-    const rows = human==='w' ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
-    const cols = human==='w' ? [0,1,2,3,4,5,6,7] : [7,6,5,4,3,2,1,0];
-    rows.forEach((r)=>{
-      cols.forEach((c)=>{
-        const sq=squareName(r,c), piece=game.get(sq);
-        const btn=document.createElement('button');
-        btn.className='square '+((r+c)%2===0?'light':'dark');
-        btn.dataset.square=sq;
-        if(selected===sq)btn.classList.add('selected');
-        if(lastMove&&(lastMove.from===sq||lastMove.to===sq))btn.classList.add('last');
-        if(piece){
-          const span=document.createElement('span');
-          span.textContent=glyph[piece.color][piece.type];
-          span.className=piece.color==='w'?'white-piece':'black-piece';
-          btn.appendChild(span);
-        }
-        if(legalTargets.includes(sq)){
-          if(piece)btn.classList.add('capture');
-          else {const dot=document.createElement('i');dot.className='dot';btn.appendChild(dot);}
-        }
-        btn.addEventListener('click',()=>onSquare(sq));
-        boardEl.appendChild(btn);
-      });
-    });
-    renderStatus(); renderMoves();
-    undoBtn.disabled=game.history().length===0||thinking;
-  }
-  function renderStatus(){
-    if(!window.Chess){statusEl.textContent='Не удалось загрузить шахматную библиотеку. Проверь интернет.';return;}
-    if(game.in_checkmate()) statusEl.textContent='МАТ! Победили '+(game.turn()==='w'?'чёрные':'белые')+'.';
-    else if(game.in_draw()) statusEl.textContent='Ничья.';
-    else if(game.in_check()) statusEl.textContent=(game.turn()==='w'?'Белые':'Чёрные')+' под шахом.';
-    else statusEl.textContent='Ход: '+(game.turn()==='w'?'белые':'чёрные')+(game.turn()===human?' — твой ход':' — ход бота');
-  }
-  function renderMoves(){
-    const h=game.history();
-    if(!h.length){movesEl.textContent='Пока ходов нет.';return;}
-    movesEl.innerHTML='';
-    for(let i=0;i<h.length;i+=2){
-      const row=document.createElement('div');row.className='move-row';
-      const n=document.createElement('span');n.textContent=(Math.floor(i/2)+1)+'.';
-      const w=document.createElement('span');w.textContent=h[i]||'';
-      const b=document.createElement('span');b.textContent=h[i+1]||'';
-      row.append(n,w,b);movesEl.appendChild(row);
+ }
+ return false;
+}
+function king(s,c){return s.b.indexOf(c+'k')}
+function inCheck(s,c){
+ let k=king(s,c);
+ return k<0||attacked(s,k,c===W?B:W);
+}
+function pseudo(s){
+ let out=[],a=s.b,c=s.turn,dir=c===W?-1:1;
+ function add(from,to,extra={}){out.push({from,to,...extra})}
+ for(let i=0;i<64;i++){
+  let p=a[i];if(!p||p[0]!==c)continue;
+  let [r,f]=xy(i),t;
+  if(p[1]==='p'){
+   let nr=r+dir;
+   if(inside(nr,f)&&!a[idx(nr,f)]){
+    add(i,idx(nr,f));
+    if((c===W?r===6:r===1)&&!a[idx(r+2*dir,f)])add(i,idx(r+2*dir,f));
+   }
+   for(let df of [-1,1]){
+    let rr=r+dir,ff=f+df;if(!inside(rr,ff))continue;
+    t=idx(rr,ff);
+    if((a[t]&&a[t][0]!==c)||t===s.ep)add(i,t,{ep:t===s.ep});
+   }
+  }else if(p[1]==='n'){
+   for(let [dr,df] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){
+    let rr=r+dr,ff=f+df;
+    if(inside(rr,ff)&&(!a[idx(rr,ff)]||a[idx(rr,ff)][0]!==c))add(i,idx(rr,ff));
+   }
+  }else{
+   let dirs=p[1]==='b'?[[-1,-1],[-1,1],[1,-1],[1,1]]:
+    p[1]==='r'?[[-1,0],[1,0],[0,-1],[0,1]]:
+    [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+   for(let [dr,df] of dirs){
+    let rr=r+dr,ff=f+df;
+    while(inside(rr,ff)){
+     let j=idx(rr,ff);
+     if(!a[j])add(i,j);
+     else{if(a[j][0]!==c)add(i,j);break}
+     if(p[1]==='k')break;
+     rr+=dr;ff+=df;
     }
-    movesEl.scrollTop=movesEl.scrollHeight;
+   }
   }
-  function onSquare(sq){
-    if(thinking||game.game_over()||game.turn()!==human)return;
-    const piece=game.get(sq);
-    if(selected && legalTargets.includes(sq)){
-      makeHumanMove(selected,sq);return;
-    }
-    if(piece&&piece.color===human){
-      selected=sq;
-      legalTargets=game.moves({square:sq,verbose:true}).map(m=>m.to);
-    }else{selected=null;legalTargets=[];}
-    render();
+ }
+ let row=c===W?7:0,kfrom=idx(row,4);
+ if(!inCheck(s,c)&&a[kfrom]===c+'k'){
+  if(s.castle[c===W?'K':'k']&&!a[idx(row,5)]&&!a[idx(row,6)]&&a[idx(row,7)]===c+'r'&&!attacked(s,idx(row,5),c===W?B:W)&&!attacked(s,idx(row,6),c===W?B:W))
+   add(kfrom,idx(row,6),{castle:'K'});
+  if(s.castle[c===W?'Q':'q']&&!a[idx(row,1)]&&!a[idx(row,2)]&&!a[idx(row,3)]&&a[idx(row,0)]===c+'r'&&!attacked(s,idx(row,3),c===W?B:W)&&!attacked(s,idx(row,2),c===W?B:W))
+   add(kfrom,idx(row,2),{castle:'Q'});
+ }
+ return out;
+}
+function apply(s,m){
+ let n=clone(s),a=n.b,p=a[m.from],c=p[0],target=a[m.to];
+ a[m.from]=null;a[m.to]=p;
+ if(m.ep)a[m.to+(c===W?8:-8)]=null;
+ if(p[1]==='p'&&(Math.floor(m.to/8)===0||Math.floor(m.to/8)===7))a[m.to]=c+'q';
+ if(m.castle){
+  let row=c===W?7:0;
+  if(m.castle==='K'){a[idx(row,5)]=c+'r';a[idx(row,7)]=null}
+  else{a[idx(row,3)]=c+'r';a[idx(row,0)]=null}
+ }
+ if(p===W+'k'){n.castle.K=n.castle.Q=false}
+ if(p===B+'k'){n.castle.k=n.castle.q=false}
+ if(m.from===63||m.to===63)n.castle.K=false;
+ if(m.from===56||m.to===56)n.castle.Q=false;
+ if(m.from===7||m.to===7)n.castle.k=false;
+ if(m.from===0||m.to===0)n.castle.q=false;
+ n.ep=p[1]==='p'&&Math.abs(m.to-m.from)===16?(m.to+m.from)/2:null;
+ n.half=p[1]==='p'||target?0:n.half+1;
+ if(c===B)n.full++;
+ n.turn=c===W?B:W;
+ return n;
+}
+function moves(s){return pseudo(s).filter(m=>!inCheck(apply(s,m),s.turn))}
+function notation(s,m){
+ let p=s.b[m.from],capture=s.b[m.to]||m.ep;
+ if(m.castle)return m.castle==='K'?'O-O':'O-O-O';
+ return (p[1]==='p'?(capture?'abcdefgh'[m.from%8]+'x':''):' KQRBN'['kqrbn'.indexOf(p[1])+1])+
+ String.fromCharCode(97+m.to%8)+(8-Math.floor(m.to/8));
+}
+function commit(m){
+ let san=notation(board,m);
+ records.push(clone(board));
+ board=apply(board,m);
+ history.push(san);
+ selected=null;legal=[];
+ render();checkEnd();
+}
+function checkEnd(){
+ let ms=moves(board);
+ if(!ms.length){
+  gameOver=true;
+  $('status').textContent=inCheck(board,board.turn)?
+   'Мат! Победили '+(board.turn===W?'чёрные':'белые')+'!':'Ничья — пат';
+ }else if(board.half>=100){
+  gameOver=true;$('status').textContent='Ничья по правилу 50 ходов.';
+ }else $('status').textContent=inCheck(board,board.turn)?'Шах!':'Ваш ход.';
+}
+function render(){
+ let root=$('board');root.innerHTML='';
+ let flip=human===B;
+ for(let n=0;n<64;n++){
+  let i=flip?63-n:n,[r,f]=xy(i),b=document.createElement('button');
+  b.className='sq '+((r+f)%2?'dark':'light');
+  if(selected===i)b.classList.add('sel');
+  let m=legal.find(x=>x.to===i);
+  if(m)b.classList.add(board.b[i]?'capture':'move');
+  b.textContent=board.b[i]?glyph[board.b[i]]:'';
+  b.onclick=()=>clickSquare(i);
+  root.appendChild(b);
+ }
+ $('turn').textContent='Ход: '+(board.turn===W?'белые':'чёрные');
+ $('count').textContent='Ходов: '+history.length;
+ $('history').textContent=history.length?
+  history.map((x,i)=>(i%2===0?Math.floor(i/2)+1+'. ':'')+x).join('  '):
+  'Партия ещё не началась.';
+ if(!gameOver)$('status').textContent=board.turn===human?'Ваш ход.':'Ход бота…';
+}
+function clickSquare(i){
+ if(gameOver||board.turn!==human)return;
+ if(selected!==null){
+  let m=legal.find(x=>x.to===i);
+  if(m){commit(m);if(!gameOver&&board.turn!==human)setTimeout(botMove,180);return}
+ }
+ if(board.b[i]&&board.b[i][0]===human){
+  selected=i;legal=moves(board).filter(m=>m.from===i);
+ }else{selected=null;legal=[]}
+ render();
+}
+function evaluate(s){
+ let score=0;
+ for(let i=0;i<64;i++){
+  let p=s.b[i];
+  if(p){
+   let [r,f]=xy(i),center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-f))/2;
+   let v=vals[p[1]]+(p[1]==='p'?(p[0]===W?6-r:r-1)*5:
+    p[1]==='n'||p[1]==='b'?center*8:0);
+   score+=(p[0]===W?1:-1)*v;
   }
-  function makeHumanMove(from,to){
-    try{
-      const move=game.move({from,to,promotion:'q'});
-      if(move){lastMove={from:move.from,to:move.to};selected=null;legalTargets=[];render();if(!game.game_over())setTimeout(botMove,220);}
-    }catch(e){selected=null;legalTargets=[];render();}
-  }
-  function evaluate(){
-    if(game.in_checkmate())return -100000;
-    if(game.in_draw())return 0;
-    let score=0;
-    const board=game.board();
-    for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-      const p=board[r][c];if(!p)continue;
-      let v=values[p.type];
-      const center=3.5-(Math.abs(3.5-r)+Math.abs(3.5-c))/2;
-      if(p.type==='n'||p.type==='b')v+=center*8;
-      if(p.type==='p')v+=(p.color==='w'?(6-r):(r-1))*5;
-      score+=(p.color===game.turn()?v:-v);
-    }
-    return score;
-  }
-  function orderedMoves(){
-    return game.moves({verbose:true}).sort((a,b)=>{
-      const va=(b.captured?values[b.captured]:0)-(a.captured?values[a.captured]:0);
-      return va;
-    });
-  }
-  function search(depth,alpha,beta){
-    if(depth===0||game.game_over())return evaluate();
-    let best=-Infinity;
-    const moves=orderedMoves();
-    for(const m of moves){
-      game.move(m);
-      const score=-search(depth-1,-beta,-alpha);
-      game.undo();
-      if(score>best)best=score;
-      if(score>alpha)alpha=score;
-      if(alpha>=beta)break;
-    }
-    return best===-Infinity?evaluate():best;
-  }
-  function botMove(){
-    if(game.game_over()||game.turn()!==bot)return;
-    thinking=true;thinkingEl.textContent='Бот думает…';render();
-    setTimeout(()=>{
-      const depth=Number(difficultyEl.value);
-      const moves=orderedMoves();
-      let best=-Infinity,bestMoves=[];
-      for(const m of moves){
-        game.move(m);
-        const score=-search(depth-1,-Infinity,Infinity);
-        game.undo();
-        if(score>best){best=score;bestMoves=[m];}
-        else if(score===best)bestMoves.push(m);
-      }
-      const chosen=bestMoves[Math.floor(Math.random()*bestMoves.length)]||moves[0];
-      if(chosen){
-        const played=game.move({from:chosen.from,to:chosen.to,promotion:chosen.promotion||'q'});
-        lastMove={from:played.from,to:played.to};
-      }
-      thinking=false;thinkingEl.textContent='';selected=null;legalTargets=[];render();
-    },40);
-  }
-  document.getElementById('newGame').addEventListener('click',startGame);
-  undoBtn.addEventListener('click',()=>{
-    if(thinking)return;
-    game.undo();
-    if(game.turn()!==human)game.undo();
-    selected=null;legalTargets=[];lastMove=null;render();
-  });
-  colorEl.addEventListener('change',startGame);
-  if(typeof Chess==='undefined'){
-    statusEl.textContent='Не удалось загрузить шахматную библиотеку. Проверь подключение к интернету.';
-  }else startGame();
-})();
+ }
+ return score;
+}
+function search(s,depth,alpha,beta){
+ let ms=moves(s);
+ if(depth===0||!ms.length)
+  return ms.length?evaluate(s)*(s.turn===W?1:-1):
+   (inCheck(s,s.turn)?-99999:0);
+ let best=-Infinity;
+ for(let m of ms){
+  let v=-search(apply(s,m),depth-1,-beta,-alpha);
+  if(v>best)best=v;
+  if(v>alpha)alpha=v;
+  if(alpha>=beta)break;
+ }
+ return best;
+}
+function botMove(){
+ if(gameOver||board.turn===human)return;
+ let ms=moves(board);
+ if(!ms.length){checkEnd();return}
+ let depth=+$('level').value,rank=[];
+ for(let m of ms){
+  let v=-search(apply(board,m),depth-1,-Infinity,Infinity);
+  rank.push({m,v:v+(Math.random()-.5)*(depth===1?150:depth===2?35:8)});
+ }
+ rank.sort((a,b)=>b.v-a.v);
+ commit(rank[0].m);
+}
+$('new').onclick=fresh;
+$('side').onchange=fresh;
+$('undo').onclick=()=>{
+ if(!records.length)return;
+ board=records.pop();history.pop();gameOver=false;
+ if(board.turn!==human&&records.length){board=records.pop();history.pop()}
+ selected=null;legal=[];render();checkEnd();
+};
+fresh();
 </script>
 </body>
 </html>
