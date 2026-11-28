@@ -3,393 +3,692 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080c">
 <title>AYANOKOJI — Gaming Platform</title>
 <style>
 :root{
---bg:#08080c;--panel:#111118;--panel2:#191522;
---purple:#a855f7;--light:#d8b4fe;--text:#eeeeF5;
---muted:#9999aa;--border:#30223e;--green:#4ade80
+  --bg:#08080c;--panel:#111118;--panel2:#191522;
+  --purple:#a855f7;--light:#d8b4fe;--text:#eeeeF5;
+  --muted:#9999aa;--border:#30223d;--green:#4ade80;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#09090fee;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px;color:var(--light)}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;padding:9px;border-radius:8px;font-size:13px}
-nav a:hover{background:#29183a;color:white}
-main{max-width:1200px;margin:auto;padding:22px 16px 55px}
-section{margin:35px 0;scroll-margin-top:100px}
-h2{font-size:25px}h2 span{color:var(--light)}
-button,.btn{border:0;border-radius:9px;padding:11px 15px;background:linear-gradient(120deg,#9333ea,#6d28d9);color:white;cursor:pointer;text-decoration:none;display:inline-block;font-weight:bold;font-size:13px}
+button,input,select{font:inherit}
+button,.btn{
+  border:0;border-radius:9px;padding:11px 15px;
+  background:linear-gradient(120deg,#9333ea,#6d28d9);
+  color:white;cursor:pointer;font-weight:bold;text-decoration:none;
+  display:inline-block;text-align:center
+}
 button:hover,.btn:hover{filter:brightness(1.2)}
-.secondary{background:#292333;border:1px solid #49365c}
-input,select{background:#09090f;border:1px solid #49365c;color:white;padding:11px;border-radius:8px;max-width:100%}
-input:focus{outline:1px solid var(--purple)}
-.hero{padding:55px 20px;text-align:center;border:1px solid #49305e;border-radius:20px;background:radial-gradient(ellipse at top,#35144f,#11101a 55%,#08080c)}
-.hero h1{font-size:clamp(32px,6vw,58px);letter-spacing:4px;margin:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#24202e;border:1px solid #49355c}
+header{
+  position:sticky;top:0;z-index:50;background:#09090fee;
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  padding:13px 4%;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.logo{font-weight:900;font-size:23px;letter-spacing:3px;color:var(--light)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:9px;border-radius:8px;font-size:13px}
+nav a:hover{background:#281735;color:white}
+main{max-width:1250px;margin:auto;padding:22px 16px 55px}
+section{margin:35px 0;scroll-margin-top:100px}
+h2{font-size:25px;margin:0 0 18px}
+h2 span{color:var(--light)}
+.hero{
+  padding:55px 20px;text-align:center;border:1px solid #48265f;
+  border-radius:20px;background:radial-gradient(ellipse at top,#32134d,#11101a 55%,#08080c)
+}
+.hero h1{font-size:clamp(32px,7vw,58px);letter-spacing:4px;margin:0 0 12px}
 .hero h1 span{color:var(--light)}
 .hero p{color:var(--muted);line-height:1.7}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.center{justify-content:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px}
-.card:hover{border-color:var(--purple);box-shadow:0 0 18px #a855f722}
-.game-card{position:relative;min-height:260px;display:flex;flex-direction:column;align-items:flex-start}
-.game-card .emoji{font-size:40px}
-.game-card h3{margin:10px 0}
-.game-card p{font-size:13px;color:var(--muted);line-height:1.6;flex:1}
-.game-card .buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.game-card .btn{font-size:11px;padding:10px}
-.favorite{position:absolute;right:12px;top:12px;padding:5px 10px;background:#292333;color:#f0abfc;font-size:19px}
-.tag{font-size:10px;color:var(--light);border:1px solid #7540a0;padding:5px 8px;border-radius:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:16px 0}
-.stat{background:var(--panel2);border:1px solid var(--border);border-radius:12px;text-align:center;padding:17px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:18px;border-radius:15px
+}
+.card:hover{border-color:var(--purple);box-shadow:0 0 17px #a855f722}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.game-card{position:relative;min-height:235px;display:flex;flex-direction:column;align-items:flex-start}
+.game-card .emoji{font-size:36px;margin-bottom:9px}
+.game-card h3{margin:4px 0 8px;font-size:17px}
+.game-card p{color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.game-card .tag{
+  color:var(--light);border:1px solid #7540a0;border-radius:20px;
+  padding:5px 9px;font-size:10px;margin:5px 0 12px
+}
+.game-card .btn,.game-card button.launch{width:100%}
+.favorite{position:absolute;right:10px;top:10px;background:#292034;color:#f0abfc;padding:5px 10px;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px;margin:15px 0}
+.stat{background:var(--panel2);border:1px solid var(--border);padding:16px;border-radius:12px;text-align:center}
 .stat strong{display:block;color:var(--light);font-size:25px;margin-bottom:5px}
 .stat small{color:var(--muted)}
-.profile-head{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.avatar{width:75px;height:75px;border-radius:50%;display:grid;place-items:center;background:#29143c;border:2px solid var(--purple);font-size:37px}
-.progress{height:12px;background:#292433;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress-bar{height:100%;background:linear-gradient(90deg,#9333ea,#d8b4fe);width:0}
-.task,.achievement,.shop-item{background:var(--panel2);border:1px solid var(--border);padding:15px;border-radius:12px;margin:10px 0}
+.profile-head{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.avatar{
+  width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  background:#29143c;border:2px solid var(--purple);font-size:35px
+}
+.progress{height:12px;background:#292433;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-bar{height:100%;background:linear-gradient(90deg,#9333ea,#d8b4fe);width:0;transition:width .3s}
+input,select{
+  background:#09090f;border:1px solid #453354;color:white;
+  padding:11px;border-radius:8px;max-width:100%
+}
+input:focus,select:focus{outline:1px solid var(--purple)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.task,.achievement,.shop-item{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:12px;padding:15px;margin:10px 0
+}
 .task{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .task p,.achievement p,.shop-item p{color:var(--muted);font-size:13px}
-.done{border-color:#287c4b}
-.locked{opacity:.5}
-.shop-item{display:flex;align-items:center;gap:14px}
-.shop-info{flex:1}
+.task.done{border-color:#287c4b}
+.achievement.locked{opacity:.5}
+.shop-item{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .shop-icon{font-size:32px}
+.shop-info{flex:1;min-width:120px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border)}
 th{color:var(--light)}
 .notice{font-size:12px;color:var(--muted);line-height:1.6}
-footer{text-align:center;border-top:1px solid var(--border);padding:25px;color:var(--muted)}
-#toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;background:#29143c;border:1px solid var(--purple);padding:14px 20px;border-radius:10px}
-@media(max-width:650px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:38px 14px}}
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#261436;border:1px solid var(--purple);padding:13px 20px;
+  border-radius:12px;z-index:100;display:none;max-width:90%;text-align:center
+}
+footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid var(--border)}
+@media(max-width:650px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  nav a{font-size:11px;padding:7px}
+  .hero{padding:38px 14px}
+}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">AYANOKOJI</div>
- <nav>
-  <a href="#home">Главная</a>
-  <a href="#games">Игры</a>
-  <a href="#profile">Профиль</a>
-  <a href="#achievements">Награды</a>
-  <a href="#tasks">Задания</a>
-  <a href="#shop">Магазин</a>
-  <a href="#leaders">Рейтинг</a>
- </nav>
- <button class="secondary" onclick="fullscreen()">⛶ Экран</button>
+  <div class="logo">AYANOKOJI</div>
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#games">Игры</a>
+    <a href="#profile">Профиль</a>
+    <a href="#achievements">Награды</a>
+    <a href="#tasks">Задания</a>
+    <a href="#shop">Магазин</a>
+    <a href="#leaders">Рейтинг</a>
+  </nav>
+  <button class="secondary" onclick="toggleFullscreen()">⛶ Экран</button>
 </header>
 
 <main>
 <section id="home" class="hero">
- <h1>WELCOME TO <span>AYANOKOJI</span></h1>
- <p>Твоя игровая платформа. Играй, развивайся, получай награды и становись лучшим.</p>
- <div class="row center">
-  <a href="#games" class="btn">ОТКРЫТЬ ИГРЫ</a>
-  <a href="#profile" class="btn secondary">МОЙ ПРОФИЛЬ</a>
- </div>
+  <h1>WELCOME TO <span>AYANOKOJI</span></h1>
+  <p>Твоя игровая платформа. Играй, получай опыт, открывай достижения и поднимайся в рейтинге!</p>
+  <div class="actions">
+    <a class="btn" href="#games">ИГРАТЬ</a>
+    <a class="btn secondary" href="#profile">МОЙ ПРОФИЛЬ</a>
+  </div>
 </section>
 
 <section>
- <h2>Твоя <span>статистика</span></h2>
- <div class="stats">
-  <div class="stat"><strong id="topLevel">1</strong><small>Уровень</small></div>
-  <div class="stat"><strong id="topXP">0</strong><small>XP</small></div>
-  <div class="stat"><strong id="topCoins">100</strong><small>Монеты</small></div>
-  <div class="stat"><strong id="topAchievements">0</strong><small>Достижения</small></div>
- </div>
+  <h2>Твоя <span>статистика</span></h2>
+  <div class="stats">
+    <div class="stat"><strong id="topLevel">1</strong><small>Уровень</small></div>
+    <div class="stat"><strong id="topXP">0</strong><small>Опыт XP</small></div>
+    <div class="stat"><strong id="topCoins">100</strong><small>Монеты</small></div>
+    <div class="stat"><strong id="topAchievements">0</strong><small>Достижения</small></div>
+  </div>
 </section>
 
 <section id="games">
- <h2>Игровая <span>библиотека</span></h2>
- <input id="gameSearch" placeholder="🔎 Найти игру..." oninput="searchGames()" style="width:100%;margin-bottom:15px">
- <div class="grid" id="gameGrid">
-
-  <div class="card game-card" data-name="counter strike 2 cs2">
-   <button class="favorite" onclick="favorite('cs2',this)">♡</button>
-   <div class="emoji">🔫</div><h3>Counter-Strike 2</h3>
-   <p>Тактические сражения и командная игра.</p><span class="tag">SHOOTER</span>
-   <div class="buttons"><a class="btn" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener">САЙТ И ИГРА</a></div>
+  <h2>Игровая <span>библиотека</span></h2>
+  <div class="row" style="margin-bottom:15px">
+    <input id="gameSearch" placeholder="🔎 Найти игру..." oninput="searchGames()" style="width:100%">
+    <button class="secondary" onclick="showFavorites()">♡ Избранное</button>
+    <button class="secondary" onclick="showAllGames()">Все игры</button>
   </div>
 
-  <div class="card game-card" data-name="minecraft майнкрафт">
-   <button class="favorite" onclick="favorite('minecraft',this)">♡</button>
-   <div class="emoji">⛏️</div><h3>Minecraft</h3>
-   <p>Строй, исследуй и выживай в огромном мире.</p><span class="tag">SANDBOX</span>
-   <div class="buttons"><a class="btn" href="https://www.minecraft.net/ru-ru" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
-  </div>
+  <div class="grid" id="gameGrid">
 
-  <div class="card game-card" data-name="gta 5 gta v">
-   <button class="favorite" onclick="favorite('gta',this)">♡</button>
-   <div class="emoji">🚘</div><h3>GTA V</h3>
-   <p>Открытый мир, автомобили и приключения.</p><span class="tag">OPEN WORLD</span>
-   <div class="buttons"><a class="btn" href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
-  </div>
+    <div class="card game-card" data-name="free fire ff garena">
+      <button class="favorite" onclick="toggleFavorite('freefire',this)">♡</button>
+      <div class="emoji">🔥</div><h3>FREE FIRE</h3>
+      <p>Королевская битва. Стань последним выжившим!</p>
+      <span class="tag">BATTLE ROYALE</span>
+      <button class="launch" onclick="launchAndroidGame('com.dts.freefireth','https://play.google.com/store/apps/details?id=com.dts.freefireth')">🔥 ЗАПУСТИТЬ</button>
+      <a class="notice" href="https://ff.garena.com/" target="_blank" rel="noopener">Официальный сайт</a>
+    </div>
 
-  <div class="card game-card" data-name="dota 2">
-   <button class="favorite" onclick="favorite('dota',this)">♡</button>
-   <div class="emoji">⚔️</div><h3>Dota 2</h3>
-   <p>Герои, стратегия и командные сражения.</p><span class="tag">STRATEGY</span>
-   <div class="buttons"><a class="btn" href="https://www.dota2.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
-  </div>
+    <div class="card game-card" data-name="free fire max ff max">
+      <button class="favorite" onclick="toggleFavorite('ffmax',this)">♡</button>
+      <div class="emoji">💥</div><h3>FREE FIRE MAX</h3>
+      <p>Улучшенная графика и захватывающие сражения.</p>
+      <span class="tag">BATTLE ROYALE</span>
+      <button class="launch" onclick="launchAndroidGame('com.dts.freefiremax','https://play.google.com/store/apps/details?id=com.dts.freefiremax')">🔥 ЗАПУСТИТЬ</button>
+      <a class="notice" href="https://ff.garena.com/" target="_blank" rel="noopener">Официальный сайт</a>
+    </div>
 
-  <div class="card game-card" data-name="valorant">
-   <button class="favorite" onclick="favorite('valorant',this)">♡</button>
-   <div class="emoji">🎯</div><h3>Valorant</h3>
-   <p>Тактический шутер с уникальными способностями.</p><span class="tag">SHOOTER</span>
-   <div class="buttons"><a class="btn" href="https://playvalorant.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
-  </div>
+    <div class="card game-card" data-name="roblox">
+      <button class="favorite" onclick="toggleFavorite('roblox',this)">♡</button>
+      <div class="emoji">🎮</div><h3>ROBLOX</h3>
+      <p>Миллионы миров и игр, созданных игроками.</p>
+      <span class="tag">SANDBOX</span>
+      <button class="launch" onclick="launchAndroidGame('com.roblox.client','https://play.google.com/store/apps/details?id=com.roblox.client')">🎮 ЗАПУСТИТЬ</button>
+      <a class="notice" href="https://www.roblox.com/" target="_blank" rel="noopener">Официальный сайт</a>
+    </div>
 
-  <div class="card game-card" data-name="genshin impact геншин">
-   <button class="favorite" onclick="favorite('genshin',this)">♡</button>
-   <div class="emoji">🌌</div><h3>Genshin Impact</h3>
-   <p>Исследуй Тейват, собирай персонажей и открывай тайны мира.</p><span class="tag">ADVENTURE</span>
-   <div class="buttons">
-    <a class="btn" href="https://genshin.hoyoverse.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a>
-    <a class="btn secondary" href="genshin/">ПОРТАЛ GENSHIN</a>
-   </div>
-  </div>
+    <div class="card game-card" data-name="minecraft майнкрафт">
+      <button class="favorite" onclick="toggleFavorite('minecraft',this)">♡</button>
+      <div class="emoji">⛏️</div><h3>MINECRAFT</h3>
+      <p>Строй, исследуй и выживай в кубическом мире.</p>
+      <span class="tag">SANDBOX</span>
+      <button class="launch" onclick="launchAndroidGame('com.mojang.minecraftpe','https://play.google.com/store/apps/details?id=com.mojang.minecraftpe')">⛏️ ЗАПУСТИТЬ</button>
+      <a class="notice" href="https://www.minecraft.net/" target="_blank" rel="noopener">Официальный сайт</a>
+    </div>
 
-  <div class="card game-card" data-name="roblox роблокс">
-   <button class="favorite" onclick="favorite('roblox',this)">♡</button>
-   <div class="emoji">🎮</div><h3>Roblox</h3>
-   <p>Миллионы игр и миров, созданных игроками.</p><span class="tag">SANDBOX</span>
-   <div class="buttons"><a class="btn" href="https://www.roblox.com/" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ САЙТ</a></div>
-  </div>
+    <div class="card game-card" data-name="genshin impact геншин">
+      <button class="favorite" onclick="toggleFavorite('genshin',this)">♡</button>
+      <div class="emoji">🌌</div><h3>GENSHIN IMPACT</h3>
+      <p>Исследуй Тейват, собирай персонажей и сражайся.</p>
+      <span class="tag">OPEN WORLD RPG</span>
+      <button class="launch" onclick="launchAndroidGame('com.miHoYo.GenshinImpact','https://play.google.com/store/apps/details?id=com.miHoYo.GenshinImpact')">🌌 ЗАПУСТИТЬ</button>
+      <a class="notice" href="https://genshin.hoyoverse.com/" target="_blank" rel="noopener">Официальный сайт</a>
+    </div>
 
-  <div class="card game-card" data-name="ayanokouji chess шахматы">
-   <button class="favorite" onclick="favorite('chess',this)">♡</button>
-   <div class="emoji">♟️</div><h3>AYANOKOJI CHESS</h3>
-   <p>Сразись с искусственным интеллектом в шахматах.</p><span class="tag">STRATEGY</span>
-   <div class="buttons"><a class="btn" href="chess/">ИГРАТЬ</a></div>
-  </div>
+    <div class="card game-card" data-name="pubg mobile">
+      <button class="favorite" onclick="toggleFavorite('pubg',this)">♡</button>
+      <div class="emoji">🎯</div><h3>PUBG MOBILE</h3>
+      <p>Королевская битва и битвы за выживание.</p>
+      <span class="tag">SHOOTER</span>
+      <a class="btn" href="https://www.pubgmobile.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
 
- </div>
+    <div class="card game-card" data-name="call of duty mobile cod">
+      <button class="favorite" onclick="toggleFavorite('cod',this)">♡</button>
+      <div class="emoji">🔫</div><h3>CALL OF DUTY MOBILE</h3>
+      <p>Мультиплеер, оружие и сражения.</p>
+      <span class="tag">SHOOTER</span>
+      <a class="btn" href="https://www.callofduty.com/mobile" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="fortnite">
+      <button class="favorite" onclick="toggleFavorite('fortnite',this)">♡</button>
+      <div class="emoji">🌪️</div><h3>FORTNITE</h3>
+      <p>Строй, сражайся и побеждай.</p>
+      <span class="tag">BATTLE ROYALE</span>
+      <a class="btn" href="https://www.fortnite.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="brawl stars">
+      <button class="favorite" onclick="toggleFavorite('brawl',this)">♡</button>
+      <div class="emoji">⭐</div><h3>BRAWL STARS</h3>
+      <p>Быстрые командные сражения и герои.</p>
+      <span class="tag">ACTION</span>
+      <a class="btn" href="https://supercell.com/en/games/brawlstars/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="clash royale">
+      <button class="favorite" onclick="toggleFavorite('clashroyale',this)">♡</button>
+      <div class="emoji">👑</div><h3>CLASH ROYALE</h3>
+      <p>Карточные битвы и стратегические дуэли.</p>
+      <span class="tag">STRATEGY</span>
+      <a class="btn" href="https://supercell.com/en/games/clashroyale/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="clash of clans">
+      <button class="favorite" onclick="toggleFavorite('clashclans',this)">♡</button>
+      <div class="emoji">🏰</div><h3>CLASH OF CLANS</h3>
+      <p>Строй деревню и развивай армию.</p>
+      <span class="tag">STRATEGY</span>
+      <a class="btn" href="https://supercell.com/en/games/clashofclans/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="mobile legends mlbb">
+      <button class="favorite" onclick="toggleFavorite('mlbb',this)">♡</button>
+      <div class="emoji">⚔️</div><h3>MOBILE LEGENDS</h3>
+      <p>Командные битвы 5 на 5.</p>
+      <span class="tag">MOBA</span>
+      <a class="btn" href="https://www.mobilelegends.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="stumble guys">
+      <button class="favorite" onclick="toggleFavorite('stumble',this)">♡</button>
+      <div class="emoji">🏃</div><h3>STUMBLE GUYS</h3>
+      <p>Весёлые гонки с препятствиями.</p>
+      <span class="tag">PARTY</span>
+      <a class="btn" href="https://www.stumbleguys.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="among us">
+      <button class="favorite" onclick="toggleFavorite('amongus',this)">♡</button>
+      <div class="emoji">👨‍🚀</div><h3>AMONG US</h3>
+      <p>Найди предателя среди экипажа.</p>
+      <span class="tag">MULTIPLAYER</span>
+      <a class="btn" href="https://www.innersloth.com/games/among-us/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="honkai star rail">
+      <button class="favorite" onclick="toggleFavorite('hsr',this)">♡</button>
+      <div class="emoji">🚄</div><h3>HONKAI: STAR RAIL</h3>
+      <p>Космическое приключение и пошаговые битвы.</p>
+      <span class="tag">RPG</span>
+      <a class="btn" href="https://hsr.hoyoverse.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="zenless zone zero zzz">
+      <button class="favorite" onclick="toggleFavorite('zzz',this)">♡</button>
+      <div class="emoji">🌃</div><h3>ZENLESS ZONE ZERO</h3>
+      <p>Футуристический мир и динамичные сражения.</p>
+      <span class="tag">ACTION RPG</span>
+      <a class="btn" href="https://zenless.hoyoverse.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="apex legends">
+      <button class="favorite" onclick="toggleFavorite('apex',this)">♡</button>
+      <div class="emoji">🛡️</div><h3>APEX LEGENDS</h3>
+      <p>Командная королевская битва.</p>
+      <span class="tag">SHOOTER</span>
+      <a class="btn" href="https://www.ea.com/games/apex-legends" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="overwatch 2">
+      <button class="favorite" onclick="toggleFavorite('overwatch',this)">♡</button>
+      <div class="emoji">🤖</div><h3>OVERWATCH 2</h3>
+      <p>Герои, способности и командные сражения.</p>
+      <span class="tag">ACTION</span>
+      <a class="btn" href="https://overwatch.blizzard.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="rocket league">
+      <button class="favorite" onclick="toggleFavorite('rocket',this)">♡</button>
+      <div class="emoji">🚗</div><h3>ROCKET LEAGUE</h3>
+      <p>Футбол на ракетных автомобилях.</p>
+      <span class="tag">SPORT</span>
+      <a class="btn" href="https://www.rocketleague.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="counter strike 2 cs2">
+      <button class="favorite" onclick="toggleFavorite('cs2',this)">♡</button>
+      <div class="emoji">💣</div><h3>COUNTER-STRIKE 2</h3>
+      <p>Тактический командный шутер.</p>
+      <span class="tag">SHOOTER</span>
+      <a class="btn" href="https://www.counter-strike.net/cs2" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="gta 5 gta v">
+      <button class="favorite" onclick="toggleFavorite('gta',this)">♡</button>
+      <div class="emoji">🚘</div><h3>GTA V</h3>
+      <p>Большой открытый мир и приключения.</p>
+      <span class="tag">OPEN WORLD</span>
+      <a class="btn" href="https://www.rockstargames.com/gta-v" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="dota 2">
+      <button class="favorite" onclick="toggleFavorite('dota',this)">♡</button>
+      <div class="emoji">⚔️</div><h3>DOTA 2</h3>
+      <p>Герои, стратегия и командные битвы.</p>
+      <span class="tag">MOBA</span>
+      <a class="btn" href="https://www.dota2.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="valorant">
+      <button class="favorite" onclick="toggleFavorite('valorant',this)">♡</button>
+      <div class="emoji">🎯</div><h3>VALORANT</h3>
+      <p>Тактический шутер с уникальными героями.</p>
+      <span class="tag">SHOOTER</span>
+      <a class="btn" href="https://playvalorant.com/" target="_blank" rel="noopener">ОТКРЫТЬ САЙТ</a>
+    </div>
+
+    <div class="card game-card" data-name="ayanokouji chess шахматы">
+      <button class="favorite" onclick="toggleFavorite('chess',this)">♡</button>
+      <div class="emoji">♟️</div><h3>AYANOKOJI CHESS</h3>
+      <p>Сразись с искусственным интеллектом.</p>
+      <span class="tag">STRATEGY</span>
+      <a class="btn" href="chess/">ИГРАТЬ</a>
+    </div>
+
+  </div>
+  <p class="notice">Для игр без кнопки запуска Android здесь открываются официальные сайты. Не все игры можно запускать прямо в браузере.</p>
 </section>
 
 <section id="profile">
- <h2>Личный <span>кабинет</span></h2>
- <div class="card">
-  <div class="profile-head">
-   <div class="avatar" id="avatar">👤</div>
-   <div><h3 id="playerName">Игрок</h3><p class="notice" id="playerLevel">Уровень 1</p></div>
+  <h2>Личный <span>кабинет</span></h2>
+  <div class="card">
+    <div class="profile-head">
+      <div class="avatar" id="profileAvatar">👤</div>
+      <div><h3 id="profileName">Игрок</h3><p class="muted" id="profileLevel">Уровень 1</p></div>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <input id="nicknameInput" maxlength="20" placeholder="Твой никнейм">
+      <button onclick="changeNickname()">Сохранить ник</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label for="avatarSelect">Аватар:</label>
+      <select id="avatarSelect" onchange="changeAvatar()">
+        <option>👤</option><option>😎</option><option>🦊</option>
+        <option>🐺</option><option>👑</option><option>🎭</option>
+        <option>⚡</option><option>🐉</option>
+      </select>
+    </div>
+    <div style="margin-top:22px">
+      <div class="row" style="justify-content:space-between">
+        <b id="xpLabel">0 / 100 XP</b>
+        <span class="muted" id="nextLevel">До следующего уровня: 100 XP</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="xpBar"></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="profileXP">0</strong><small>XP</small></div>
+      <div class="stat"><strong id="profileCoins">100</strong><small>Монеты</small></div>
+      <div class="stat"><strong id="profileGames">0</strong><small>Действия</small></div>
+    </div>
+    <button onclick="claimActivityXP()">Получить ежедневную награду</button>
   </div>
-  <div class="row" style="margin-top:18px">
-   <input id="nickname" maxlength="20" placeholder="Твой никнейм">
-   <button onclick="changeName()">Сохранить имя</button>
-  </div>
-  <div class="row" style="margin-top:12px">
-   <label>Аватар:</label>
-   <select id="avatarChoice" onchange="changeAvatar()">
-    <option>👤</option><option>😎</option><option>🦊</option><option>🐺</option><option>👑</option><option>🎭</option><option>⚡</option><option>🐉</option>
-   </select>
-  </div>
-  <div class="row" style="justify-content:space-between;margin-top:20px">
-   <b id="xpLabel">0 / 100 XP</b><span class="notice" id="xpRemaining"></span>
-  </div>
-  <div class="progress"><div class="progress-bar" id="xpBar"></div></div>
-  <div class="stats">
-   <div class="stat"><strong id="profileXP">0</strong><small>XP</small></div>
-   <div class="stat"><strong id="profileCoins">100</strong><small>Монеты</small></div>
-   <div class="stat"><strong id="profileActions">0</strong><small>Действия</small></div>
-  </div>
-  <button onclick="dailyActivity()">Получить ежедневную награду</button>
- </div>
 </section>
 
 <section id="achievements">
- <h2>Мои <span>достижения</span></h2>
- <div id="achievementList"></div>
+  <h2>Мои <span>достижения</span></h2>
+  <div id="achievementList"></div>
 </section>
 
 <section id="tasks">
- <h2>Ежедневные <span>задания</span></h2>
- <p class="notice">Выполняй задания и получай XP и монеты.</p>
- <div id="taskList"></div>
+  <h2>Ежедневные <span>задания</span></h2>
+  <p class="muted">Выполняй задания, чтобы получать опыт и монеты.</p>
+  <div id="taskList"></div>
 </section>
 
 <section id="shop">
- <h2>Игровой <span>магазин</span></h2>
- <p class="notice">Покупай аватары за заработанные монеты.</p>
- <div class="grid" id="shopList"></div>
+  <h2>Игровой <span>магазин</span></h2>
+  <p class="muted">Покупай аватары за монеты.</p>
+  <div id="shopList" class="grid"></div>
 </section>
 
 <section id="leaders">
- <h2>Таблица <span>лидеров</span></h2>
- <div class="card table-wrap">
-  <table><thead><tr><th>Место</th><th>Игрок</th><th>Уровень</th><th>XP</th></tr></thead>
-  <tbody id="leaderboard"></tbody></table>
-  <p class="notice">Пока рейтинг локальный. Для общего рейтинга всех пользователей потребуется сервер.</p>
- </div>
+  <h2>Таблица <span>лидеров</span></h2>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Место</th><th>Игрок</th><th>Уровень</th><th>XP</th></tr></thead>
+        <tbody id="leaderboard"></tbody>
+      </table>
+    </div>
+    <p class="notice">Локальный рейтинг этого браузера. Для общего рейтинга всех пользователей понадобится сервер.</p>
+  </div>
 </section>
 </main>
 
-<footer><div class="logo">AYANOKOJI</div><p>Gaming Platform © 2026</p></footer>
+<footer>
+  <div class="logo">AYANOKOJI</div>
+  <p>Gaming Platform © 2026</p>
+  <p class="notice">Играй. Развивайся. Побеждай.</p>
+</footer>
 <div id="toast"></div>
 
 <script>
-const KEY="ayanokouji_platform_v2";
-const initial={
- name:"Игрок",avatar:"👤",xp:0,coins:100,actions:0,
- achievements:[],completed:[],taskDate:"",
- purchases:[],favorites:[],activityDate:""
-};
-let data;
-try{data={...initial,...JSON.parse(localStorage.getItem(KEY)||"{}")}}
-catch(e){data={...initial}}
+"use strict";
 
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function level(){return Math.floor(data.xp/100)+1}
-function progress(){return data.xp%100}
-function toast(msg){
- const t=document.getElementById("toast");
- t.textContent=msg;t.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display="none",2500);
+const SAVE_KEY="ayanokouji_platform_v2";
+const defaults={
+  name:"Игрок",avatar:"👤",xp:0,coins:100,games:0,
+  achievements:[],completedTasks:[],taskDate:"",
+  purchases:[],favorites:[],activityClaimDate:""
+};
+
+function loadData(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+    return saved?{...defaults,...saved}:{...defaults};
+  }catch(e){return {...defaults};}
 }
-function addXP(n,reason){
- data.xp+=n;data.coins+=Math.floor(n/5);data.actions++;
- checkAchievements();save();render();
- toast("+"+n+" XP — "+reason);
+let data=loadData();
+
+function saveData(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(data));}
+  catch(e){notify("Не удалось сохранить данные браузера");}
 }
-function changeName(){
- const n=document.getElementById("nickname").value.trim();
- if(!n){toast("Введи имя");return}
- data.name=n.slice(0,20);
- save();render();toast("Имя сохранено");
+function level(){return Math.floor(data.xp/100)+1;}
+function xpInLevel(){return data.xp%100;}
+function today(){return new Date().toLocaleDateString("en-CA");}
+
+function notify(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;el.style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+}
+
+/* ЗАПУСК УСТАНОВЛЕННЫХ ANDROID-ИГР */
+function launchAndroidGame(packageName,storeUrl){
+  const fallback=encodeURIComponent(storeUrl);
+  const intent="intent://#Intent;"+
+    "action=android.intent.action.MAIN;"+
+    "category=android.intent.category.LAUNCHER;"+
+    "package="+packageName+";"+
+    "S.browser_fallback_url="+fallback+";end";
+  window.location.href=intent;
+}
+
+/* ПРОФИЛЬ И XP */
+function changeNickname(){
+  const value=document.getElementById("nicknameInput").value.trim();
+  if(!value){notify("Введи никнейм");return;}
+  data.name=value.slice(0,20);
+  saveData();renderAll();notify("Никнейм сохранён");
 }
 function changeAvatar(){
- data.avatar=document.getElementById("avatarChoice").value;
- save();render();toast("Аватар изменён");
+  data.avatar=document.getElementById("avatarSelect").value;
+  saveData();renderAll();notify("Аватар изменён");
 }
-function dailyActivity(){
- const today=new Date().toLocaleDateString("en-CA");
- if(data.activityDate===today){toast("Награда уже получена сегодня");return}
- data.activityDate=today;data.xp+=10;data.coins+=5;
- checkAchievements();save();render();toast("+10 XP и +5 монет!");
-}
-const achievements=[
- {id:"first",name:"Первый шаг",desc:"Получи 10 XP",icon:"🌟",test:()=>data.xp>=10},
- {id:"level5",name:"Новичок",desc:"Достигни 5 уровня",icon:"🎖️",test:()=>level()>=5},
- {id:"level10",name:"Мастер",desc:"Достигни 10 уровня",icon:"👑",test:()=>level()>=10},
- {id:"rich",name:"Богач",desc:"Собери 500 монет",icon:"💰",test:()=>data.coins>=500},
- {id:"active",name:"Активный игрок",desc:"Сделай 10 действий",icon:"🎮",test:()=>data.actions>=10},
- {id:"tasks",name:"Исполнитель",desc:"Выполни 3 задания",icon:"📜",test:()=>data.completed.length>=3},
- {id:"buyer",name:"Покупатель",desc:"Купи предмет в магазине",icon:"🛒",test:()=>data.purchases.length>0}
-];
-function checkAchievements(){
- achievements.forEach(a=>{
-  if(a.test()&&!data.achievements.includes(a.id)){
-   data.achievements.push(a.id);data.coins+=20;
-   toast("Достижение: "+a.name+"! +20 монет");
+function claimActivityXP(){
+  if(data.activityClaimDate===today()){
+    notify("Сегодня награда уже получена");return;
   }
- });
+  data.activityClaimDate=today();
+  data.xp+=10;data.coins+=5;
+  checkAchievements();saveData();renderAll();
+  notify("+10 XP и +5 монет!");
+}
+
+/* ДОСТИЖЕНИЯ */
+const achievements=[
+  {id:"first",name:"Первый шаг",desc:"Получи 10 XP",icon:"🌟",check:()=>data.xp>=10},
+  {id:"level5",name:"Новичок",desc:"Достигни 5 уровня",icon:"🎖️",check:()=>level()>=5},
+  {id:"level10",name:"Мастер",desc:"Достигни 10 уровня",icon:"👑",check:()=>level()>=10},
+  {id:"coins500",name:"Богач",desc:"Собери 500 монет",icon:"💰",check:()=>data.coins>=500},
+  {id:"actions10",name:"Активный игрок",desc:"Выполни 10 действий",icon:"🎮",check:()=>data.games>=10},
+  {id:"tasks3",name:"Исполнитель",desc:"Выполни 3 задания",icon:"📜",check:()=>data.completedTasks.length>=3},
+  {id:"shop",name:"Покупатель",desc:"Купи первый предмет",icon:"🛒",check:()=>data.purchases.length>=1}
+];
+
+function checkAchievements(){
+  achievements.forEach(a=>{
+    if(a.check()&&!data.achievements.includes(a.id)){
+      data.achievements.push(a.id);
+      data.coins+=20;
+      notify("Достижение: "+a.name+"! +20 монет");
+    }
+  });
 }
 function renderAchievements(){
- document.getElementById("achievementList").innerHTML=achievements.map(a=>{
-  const ok=data.achievements.includes(a.id);
-  return `<div class="achievement ${ok?"":"locked"}"><b>${a.icon} ${a.name}</b><p>${a.desc}</p>${ok?"✅ Получено":"🔒 Не открыто"}</div>`;
- }).join("");
+  const el=document.getElementById("achievementList");
+  el.innerHTML="";
+  achievements.forEach(a=>{
+    const unlocked=data.achievements.includes(a.id);
+    const box=document.createElement("div");
+    box.className="achievement "+(unlocked?"":"locked");
+    box.innerHTML="<div class='row'><span style='font-size:28px'>"+
+      a.icon+"</span><div><b>"+a.name+"</b><p>"+a.desc+
+      "</p></div><span style='margin-left:auto'>"+
+      (unlocked?"✅ Получено":"🔒 Закрыто")+"</span></div>";
+    el.appendChild(box);
+  });
 }
-const tasks=[
- {id:"active",name:"Будь активным",desc:"Получи ежедневную награду активности",xp:20,coins:10},
- {id:"play",name:"Игровой опыт",desc:"Получи XP за игровое действие",xp:15,coins:8},
- {id:"name",name:"Настрой профиль",desc:"Сохрани свой никнейм",xp:10,coins:5}
+
+/* ЕЖЕДНЕВНЫЕ ЗАДАНИЯ */
+const dailyTasks=[
+  {id:"visit",name:"Будь активным",desc:"Получи ежедневную награду",reward:20,coins:10},
+  {id:"action",name:"Игровой опыт",desc:"Получи награду за активность",reward:15,coins:8},
+  {id:"profile",name:"Настрой профиль",desc:"Сохрани свой никнейм",reward:10,coins:5}
 ];
-function resetTasks(){
- const today=new Date().toLocaleDateString("en-CA");
- if(data.taskDate!==today){data.taskDate=today;data.completed=[];save()}
+function resetDailyTasks(){
+  if(data.taskDate!==today()){
+    data.taskDate=today();data.completedTasks=[];saveData();
+  }
 }
 function completeTask(id){
- if(data.completed.includes(id)){toast("Уже выполнено");return}
- const t=tasks.find(x=>x.id===id);if(!t)return;
- data.completed.push(id);data.xp+=t.xp;data.coins+=t.coins;
- checkAchievements();save();render();toast("Задание выполнено!");
+  if(data.completedTasks.includes(id)){notify("Задание уже выполнено");return;}
+  const task=dailyTasks.find(t=>t.id===id);
+  if(!task)return;
+  data.completedTasks.push(id);
+  data.xp+=task.reward;data.coins+=task.coins;
+  checkAchievements();saveData();renderAll();
+  notify("+"+task.reward+" XP и +"+task.coins+" монет");
 }
 function renderTasks(){
- document.getElementById("taskList").innerHTML=tasks.map(t=>{
-  const done=data.completed.includes(t.id);
-  return `<div class="task ${done?"done":""}"><div><b>${t.name}</b><p>${t.desc}</p><small>Награда: ${t.xp} XP и ${t.coins} монет</small></div><button ${done?"disabled":""} onclick="completeTask('${t.id}')">${done?"Выполнено":"Забрать"}</button></div>`;
- }).join("");
+  const el=document.getElementById("taskList");el.innerHTML="";
+  dailyTasks.forEach(t=>{
+    const done=data.completedTasks.includes(t.id);
+    const box=document.createElement("div");
+    box.className="task "+(done?"done":"");
+    const info=document.createElement("div");
+    info.innerHTML="<b>"+t.name+"</b><p>"+t.desc+
+      "</p><small class='muted'>Награда: "+t.reward+" XP и "+t.coins+" монет</small>";
+    const btn=document.createElement("button");
+    btn.textContent=done?"Выполнено":"Забрать";
+    btn.disabled=done;btn.onclick=()=>completeTask(t.id);
+    box.append(info,btn);el.appendChild(box);
+  });
 }
-const items=[
- {id:"fox",name:"Лис",icon:"🦊",price:50},
- {id:"wolf",name:"Волк",icon:"🐺",price:75},
- {id:"king",name:"Король",icon:"👑",price:120},
- {id:"dragon",name:"Дракон",icon:"🐉",price:150},
- {id:"mask",name:"Маска",icon:"🎭",price:90}
+
+/* МАГАЗИН */
+const shopItems=[
+  {id:"fox",name:"Аватар Лиса",icon:"🦊",price:50,value:"🦊"},
+  {id:"wolf",name:"Аватар Волка",icon:"🐺",price:75,value:"🐺"},
+  {id:"king",name:"Аватар Короля",icon:"👑",price:120,value:"👑"},
+  {id:"dragon",name:"Аватар Дракона",icon:"🐉",price:150,value:"🐉"},
+  {id:"mask",name:"Аватар Маска",icon:"🎭",price:90,value:"🎭"}
 ];
-function buy(id){
- const item=items.find(x=>x.id===id);if(!item)return;
- if(data.purchases.includes(id)){toast("Уже куплено");return}
- if(data.coins<item.price){toast("Недостаточно монет");return}
- data.coins-=item.price;data.purchases.push(id);data.avatar=item.icon;
- checkAchievements();save();render();toast("Покупка успешна!");
+function buyItem(id){
+  const item=shopItems.find(x=>x.id===id);
+  if(!item)return;
+  if(data.purchases.includes(id)){notify("Уже куплено");return;}
+  if(data.coins<item.price){notify("Недостаточно монет");return;}
+  data.coins-=item.price;data.purchases.push(id);data.avatar=item.value;
+  checkAchievements();saveData();renderAll();notify("Покупка успешна!");
 }
 function renderShop(){
- document.getElementById("shopList").innerHTML=items.map(i=>{
-  const bought=data.purchases.includes(i.id);
-  return `<div class="shop-item"><span class="shop-icon">${i.icon}</span><div class="shop-info"><b>${i.name}</b><p>${i.price} монет</p></div><button ${bought?"disabled":""} onclick="buy('${i.id}')">${bought?"Куплено":"Купить"}</button></div>`;
- }).join("");
+  const el=document.getElementById("shopList");el.innerHTML="";
+  shopItems.forEach(item=>{
+    const bought=data.purchases.includes(item.id);
+    const box=document.createElement("div");box.className="shop-item";
+    const icon=document.createElement("div");icon.className="shop-icon";icon.textContent=item.icon;
+    const info=document.createElement("div");info.className="shop-info";
+    info.innerHTML="<b>"+item.name+"</b><p>Цена: "+item.price+" монет</p>";
+    const btn=document.createElement("button");
+    btn.textContent=bought?"Куплено":"Купить";btn.disabled=bought;
+    btn.onclick=()=>buyItem(item.id);
+    box.append(icon,info,btn);el.appendChild(box);
+  });
 }
-function renderProfile(){
- const l=level(),p=progress();
- document.getElementById("playerName").textContent=data.name;
- document.getElementById("avatar").textContent=data.avatar;
- document.getElementById("playerLevel").textContent="Уровень "+l;
- document.getElementById("nickname").value=data.name;
- document.getElementById("avatarChoice").value=data.avatar;
- document.getElementById("xpLabel").textContent=p+" / 100 XP";
- document.getElementById("xpRemaining").textContent="До уровня: "+(100-p)+" XP";
- document.getElementById("xpBar").style.width=p+"%";
- document.getElementById("profileXP").textContent=data.xp;
- document.getElementById("profileCoins").textContent=data.coins;
- document.getElementById("profileActions").textContent=data.actions;
- document.getElementById("topLevel").textContent=l;
- document.getElementById("topXP").textContent=data.xp;
- document.getElementById("topCoins").textContent=data.coins;
- document.getElementById("topAchievements").textContent=data.achievements.length;
-}
+
+/* РЕЙТИНГ */
 function renderLeaderboard(){
- document.getElementById("leaderboard").innerHTML=
- `<tr><td>🥇 1</td><td>${escapeHTML(data.name)} (Ты)</td><td>${level()}</td><td>${data.xp}</td></tr>`;
+  const el=document.getElementById("leaderboard");
+  el.innerHTML="<tr><td>🥇 1</td><td>"+
+    escapeHTML(data.name)+" (Ты)</td><td>"+level()+
+    "</td><td>"+data.xp+"</td></tr>";
 }
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
-function render(){
- renderProfile();renderAchievements();renderTasks();renderShop();renderLeaderboard();
+
+/* ОТОБРАЖЕНИЕ ПРОФИЛЯ */
+function renderProfile(){
+  document.getElementById("profileName").textContent=data.name;
+  document.getElementById("profileAvatar").textContent=data.avatar;
+  document.getElementById("profileLevel").textContent="Уровень "+level();
+  document.getElementById("profileXP").textContent=data.xp;
+  document.getElementById("profileCoins").textContent=data.coins;
+  document.getElementById("profileGames").textContent=data.games;
+  document.getElementById("topLevel").textContent=level();
+  document.getElementById("topXP").textContent=data.xp;
+  document.getElementById("topCoins").textContent=data.coins;
+  document.getElementById("topAchievements").textContent=data.achievements.length;
+  document.getElementById("xpLabel").textContent=xpInLevel()+" / 100 XP";
+  document.getElementById("nextLevel").textContent=
+    "До следующего уровня: "+(100-xpInLevel())+" XP";
+  document.getElementById("xpBar").style.width=xpInLevel()+"%";
+  document.getElementById("nicknameInput").value=data.name;
+  document.getElementById("avatarSelect").value=data.avatar;
 }
+function renderAll(){
+  renderProfile();renderAchievements();renderTasks();
+  renderShop();renderLeaderboard();
+}
+
+/* ПОИСК И ИЗБРАННОЕ */
 function searchGames(){
- const q=document.getElementById("gameSearch").value.toLowerCase();
- document.querySelectorAll(".game-card").forEach(c=>{
-  c.style.display=c.dataset.name.includes(q)?"":"none";
- });
+  const q=document.getElementById("gameSearch").value.toLowerCase().trim();
+  document.querySelectorAll(".game-card").forEach(card=>{
+    card.style.display=card.dataset.name.toLowerCase().includes(q)?"":"none";
+  });
 }
-function favorite(id,btn){
- if(data.favorites.includes(id)){
-  data.favorites=data.favorites.filter(x=>x!==id);btn.textContent="♡";
- }else{data.favorites.push(id);btn.textContent="♥"}
- save();
+let favoritesOnly=false;
+function showFavorites(){
+  favoritesOnly=true;
+  document.getElementById("gameSearch").value="";
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const btn=card.querySelector(".favorite");
+    const id=btn?.getAttribute("onclick")?.match(/'([^']+)'/)?.[1];
+    card.style.display=data.favorites.includes(id)?"":"none";
+  });
+}
+function showAllGames(){
+  favoritesOnly=false;
+  document.getElementById("gameSearch").value="";
+  document.querySelectorAll(".game-card").forEach(card=>card.style.display="");
+}
+function toggleFavorite(id,button){
+  if(data.favorites.includes(id)){
+    data.favorites=data.favorites.filter(x=>x!==id);
+    button.textContent="♡";
+  }else{
+    data.favorites.push(id);button.textContent="♥";
+  }
+  saveData();
+  if(favoritesOnly)showFavorites();
 }
 function restoreFavorites(){
- document.querySelectorAll(".game-card .favorite").forEach(btn=>{
-  const match=btn.getAttribute("onclick").match(/'([^']+)'/);
-  if(match&&data.favorites.includes(match[1]))btn.textContent="♥";
- });
+  document.querySelectorAll(".game-card .favorite").forEach(btn=>{
+    const id=btn.getAttribute("onclick").match(/'([^']+)'/)[1];
+    if(data.favorites.includes(id))btn.textContent="♥";
+  });
 }
-function fullscreen(){
- if(!document.fullscreenElement){
-  document.documentElement.requestFullscreen?.().catch(()=>toast("Полный экран недоступен"));
- }else{document.exitFullscreen?.()}
+
+/* ПОЛНЫЙ ЭКРАН */
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.().catch(()=>notify("Полноэкранный режим недоступен"));
+  }else{
+    document.exitFullscreen?.();
+  }
 }
-resetTasks();checkAchievements();render();restoreFavorites();
+
+/* ЗАПУСК */
+resetDailyTasks();
+checkAchievements();
+saveData();
+renderAll();
+restoreFavorites();
 </script>
 </body>
 </html>
