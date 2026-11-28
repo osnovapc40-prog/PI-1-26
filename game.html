@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYANOKOJI — Путь гения</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#08080d;color:#eee;font-family:Arial,sans-serif;
+ min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% 0%,#42115c55,transparent 55%);
+}
+header{
+ padding:18px 6%;border-bottom:1px solid #713b9b;
+ display:flex;justify-content:space-between;align-items:center;gap:12px;
+ flex-wrap:wrap;background:#0b0a10;
+}
+.logo{color:#d8b4fe;font-size:22px;font-weight:bold;letter-spacing:3px}
+header a{color:#c084fc;text-decoration:none}
+main{width:92%;max-width:850px;margin:35px auto}
+.panel{
+ background:#12111a;border:1px solid #63368b;border-radius:13px;
+ padding:25px;box-shadow:0 0 30px #741db522;
+}
+h1,h2{color:#d8b4fe;margin-bottom:18px}
+p{line-height:1.8;color:#ccc;margin:12px 0}
+.small{font-size:12px;color:#999}
+.hero{
+ text-align:center;padding:65px 15px;
+ background:linear-gradient(145deg,#241033,#0b0a12);
+ border:1px solid #713b9b;border-radius:13px;
+}
+.hero h1{font-size:clamp(35px,7vw,65px);letter-spacing:4px;text-shadow:0 0 25px #a855f7}
+.hero .jp{color:#a855f7;font-size:22px;margin-bottom:12px}
+button{
+ border:1px solid #a855f7;background:#7022a0;color:white;
+ padding:13px 18px;border-radius:7px;font-size:15px;
+ cursor:pointer;transition:.2s;
+}
+button:hover{background:#9635d0;box-shadow:0 0 15px #a855f7}
+button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:grid;gap:12px;margin-top:22px}
+.actions button{text-align:left;background:#1b1725}
+.actions button:hover{background:#39204b}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;
+}
+.stat{
+ background:#1b1725;border:1px solid #593675;
+ padding:12px;border-radius:8px;text-align:center;
+}
+.stat span{display:block;color:#b58ad8;font-size:12px;margin-bottom:6px}
+.stat strong{font-size:21px}
+.progress{height:6px;background:#282230;border-radius:10px;overflow:hidden;margin:12px 0 22px}
+.progress div{height:100%;background:#b65aff;width:0%;transition:.3s}
+.chapter{color:#c084fc;font-size:12px;letter-spacing:2px;margin-bottom:12px}
+.story-title{font-size:25px;margin-bottom:15px}
+.story-text{font-size:16px;line-height:1.9;white-space:pre-line}
+input{
+ width:100%;padding:14px;background:#090910;color:white;
+ border:1px solid #8051a0;border-radius:7px;font-size:17px;margin:15px 0;
+}
+.feedback{margin-top:14px;color:#d8b4fe;min-height:25px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap}
+.top-actions button{font-size:12px;padding:9px 12px}
+@media(max-width:500px){
+ main{margin:20px auto}
+ .panel{padding:18px}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat{padding:9px 4px}
+ .story-title{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">♟ AYANOKOJI</div>
+ <a href="index.html">← Главная</a>
+</header>
+
+<main>
+
+<!-- СТАРТОВОЕ МЕНЮ -->
+
+<section id="start" class="hero">
+ <div class="jp">ようこそ</div>
+ <h1>ПУТЬ ГЕНИЯ</h1>
+ <p>Элитная академия. Тысячи секретов. Один правильный ход.</p>
+ <p class="small">ПСИХОЛОГИЧЕСКАЯ ИГРА • ГЛАВА 1 • NORMAL</p>
+ <div class="actions">
+  <button onclick="newGame()">▶ НАЧАТЬ НОВУЮ ИГРУ</button>
+  <button id="continueBtn" onclick="continueGame()">Продолжить игру</button>
+ </div>
+</section>
+
+<!-- ИГРОВОЙ ЭКРАН -->
+
+<section id="game" class="hidden">
+
+ <div class="top-actions" style="margin-bottom:15px">
+  <button onclick="saveGame()">💾 Сохранить</button>
+  <button onclick="goHome()">Меню</button>
+  <button onclick="resetGame()">Сбросить</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <span>🧠 ИНТЕЛЛЕКТ</span>
+   <strong id="iq">50</strong>
+  </div>
+  <div class="stat">
+   <span>👥 РЕПУТАЦИЯ</span>
+   <strong id="rep">50</strong>
+  </div>
+  <div class="stat">
+   <span>🏆 ОПЫТ</span>
+   <strong id="xp">0</strong>
+  </div>
+ </div>
+
+ <div class="progress"><div id="progressBar"></div></div>
+
+ <div class="panel">
+  <div class="chapter" id="chapter">ГЛАВА 01</div>
+  <h2 class="story-title" id="sceneTitle"></h2>
+  <div class="story-text" id="storyText"></div>
+
+  <div id="choices" class="actions"></div>
+
+  <div id="puzzle" class="hidden">
+   <input id="answer" placeholder="Введи свой ответ">
+   <button onclick="checkAnswer()">Проверить ответ</button>
+   <div class="feedback" id="feedback"></div>
+  </div>
+
+  <div id="ending" class="hidden">
+   <h2 id="endingTitle"></h2>
+   <p id="endingText"></p>
+   <button onclick="newGame()">Играть заново</button>
+  </div>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ AYANOKOJI: ПУТЬ ГЕНИЯ<br>
+ Твоя стратегия определяет твоё будущее.
+</footer>
+
+<script>
+const SAVE_KEY = "ayanokojis_story_save_v1";
+
+const scenes = {
+
+intro:{
+ chapter:"ГЛАВА 01 — НОВАЯ ЖИЗНЬ",
+ title:"Первый день",
+ text:"Ты стоишь перед воротами элитной академии.\n\nЗдесь учатся самые талантливые ученики страны. Но за красивыми зданиями скрывается система, в которой каждый борется за своё положение.\n\nТы замечаешь трёх учеников. Один спорит с преподавателем, второй внимательно наблюдает за окружающими, третий сидит в одиночестве.\n\nКак поступишь?",
+ choices:[
+  {text:"Внимательно изучить окружающих",iq:5,xp:10,next:"observe"},
+  {text:"Познакомиться с учениками",rep:5,xp:10,next:"friends"},
+  {text:"Ничего не показывать и идти в класс",iq:3,rep:2,xp:10,next:"class"}
+ ]
+},
+
+observe:{
+ chapter:"ГЛАВА 01 — НАБЛЮДЕНИЕ",
+ title:"Тихий наблюдатель",
+ text:"Ты замечаешь, что один из учеников постоянно смотрит на часы. Он явно кого-то ждёт.\n\nРядом лежит забытая записка. Ты можешь изучить её или продолжить наблюдение.",
+ choices:[
+  {text:"Изучить записку",iq:7,xp:15,next:"notebook"},
+  {text:"Продолжить наблюдать",iq:4,xp:10,next:"mystery"}
+ ]
+},
+
+friends:{
+ chapter:"ГЛАВА 01 — ЗНАКОМСТВО",
+ title:"Первое впечатление",
+ text:"К тебе подходит ученик по имени Рюдзи.\n\n— Привет. Ты новенький? Здесь не всё так просто, как кажется.\n\nОн улыбается, но его глаза внимательно изучают твою реакцию.",
+ choices:[
+  {text:"Ответить дружелюбно",rep:8,xp:10,next:"class"},
+  {text:"Спросить, что он скрывает",iq:5,xp:15,next:"mystery"},
+  {text:"Промолчать",iq:3,next:"class"}
+ ]
+},
+
+class:{
+ chapter:"ГЛАВА 02 — ИСПЫТАНИЕ",
+ title:"Необычное задание",
+ text:"В классе преподаватель объявляет испытание.\n\n— Перед вами последовательность чисел. Найдите следующее число. У вас есть одна попытка для получения бонуса.\n\n3, 6, 12, 24, ?\n\nДокажи, что умеешь мыслить.",
+ puzzle:true,
+ answer:"48",
+ success:"mystery",
+ failure:"mystery"
+},
+
+notebook:{
+ chapter:"ГЛАВА 02 — СЕКРЕТ",
+ title:"Загадочная записка",
+ text:"На листе написано: «Ключ к успеху — не скорость, а закономерность».\n\nНа обороте ты находишь последовательность: 3, 6, 12, 24, ?",
+ puzzle:true,
+ answer:"48",
+ success:"mystery",
+ failure:"mystery"
+},
+
+mystery:{
+ chapter:"ГЛАВА 03 — ТАЙНА",
+ title:"Кто управляет игрой?",
+ text:"После занятий ты обнаруживаешь, что результаты испытания уже известны некоторым ученикам.\n\nРюдзи подходит к тебе:\n\n— Ты необычный человек. Хочешь узнать, кто на самом деле управляет нашей академией?\n\nТы понимаешь, что это может быть ловушкой.",
+ choices:[
+  {text:"Согласиться и узнать правду",iq:5,xp:15,next:"secret"},
+  {text:"Отказаться и изучить ситуацию",iq:8,xp:15,next:"strategy"},
+  {text:"Предложить ему сотрудничество",rep:8,xp:15,next:"team"}
+ ]
+},
+
+secret:{
+ chapter:"ГЛАВА 03 — СЕКРЕТ",
+ title:"Запретная информация",
+ text:"Рюдзи показывает тебе документы. В них описана система рейтингов, которая определяет положение каждого ученика.\n\nТы понимаешь: тот, кто контролирует информацию, контролирует игру.",
+ choices:[
+  {text:"Сохранить документы в тайне",iq:8,xp:20,next:"final"},
+  {text:"Рассказать о них друзьям",rep:10,xp:15,next:"final"}
+ ]
+},
+
+strategy:{
+ chapter:"ГЛАВА 03 — СТРАТЕГИЯ",
+ title:"Ход наперёд",
+ text:"Ты не доверяешь Рюдзи. Вместо этого изучаешь правила академии самостоятельно.\n\nТы находишь скрытое правило: иногда проигрыш в одном испытании позволяет выиграть гораздо больше в следующем.",
+ choices:[
+  {text:"Использовать правило в свою пользу",iq:10,xp:20,next:"final"},
+  {text:"Проверить правило на практике",iq:5,rep:5,xp:15,next:"final"}
+ ]
+},
+
+team:{
+ chapter:"ГЛАВА 03 — СОЮЗ",
+ title:"Союзники",
+ text:"Рюдзи соглашается сотрудничать.\n\nНо союз — это не гарантия доверия. Ты должен решить, насколько далеко готов зайти.",
+ choices:[
+  {text:"Довериться ему",rep:10,xp:20,next:"final"},
+  {text:"Сотрудничать, но держать дистанцию",iq:7,xp:20,next:"final"}
+ ]
+},
+
+final:{
+ chapter:"ГЛАВА 04 — ПОСЛЕДНИЙ ХОД",
+ title:"Решение",
+ text:"Наступает решающий день.\n\nПреподаватель объявляет последнее испытание. Каждый ученик должен выбрать стратегию.\n\nТы можешь действовать самостоятельно или объединить усилия с другими.\n\nЭто последний шанс показать, на что ты способен.",
+ choices:[
+  {text:"Победить самостоятельно",iq:8,xp:25,ending:"genius"},
+  {text:"Построить команду и победить вместе",rep:8,xp:25,ending:"leader"},
+  {text:"Остаться в тени и наблюдать",iq:5,xp:20,ending:"shadow"}
+ ]
+}
+
+};
+
+/* СОСТОЯНИЕ ИГРЫ */
+
+let state = {
+ scene:"intro",
+ iq:50,
+ rep:50,
+ xp:0,
+ completed:false
+};
+
+function updateStats(){
+ document.getElementById("iq").textContent=state.iq;
+ document.getElementById("rep").textContent=state.rep;
+ document.getElementById("xp").textContent=state.xp;
+ document.getElementById("progressBar").style.width=
+ Math.min(100,state.xp/100*100)+"%";
+}
+
+function showGame(){
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ renderScene();
+}
+
+function newGame(){
+ if(localStorage.getItem(SAVE_KEY) &&
+ !confirm("Начать новую игру? Старый прогресс будет заменён.")){
+  return;
+ }
+ state={
+  scene:"intro",
+  iq:50,
+  rep:50,
+  xp:0,
+  completed:false
+ };
+ saveGame(false);
+ showGame();
+}
+
+function saveGame(showMessage=true){
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+  if(showMessage) alert("Прогресс сохранён!");
+ }catch(e){
+  if(showMessage) alert("Не удалось сохранить прогресс.");
+ }
+}
+
+function continueGame(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+  if(!saved || !scenes[saved.scene]) return;
+  state=saved;
+  showGame();
+ }catch(e){
+  alert("Сохранение не найдено.");
+ }
+}
+
+function goHome(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("start").classList.remove("hidden");
+}
+
+function resetGame(){
+ if(!confirm("Удалить сохранение и начать сначала?"))return;
+ localStorage.removeItem(SAVE_KEY);
+ newGame();
+}
+
+function addStats(choice){
+ state.iq=Math.max(0,Math.min(100,state.iq+(choice.iq||0)));
+ state.rep=Math.max(0,Math.min(100,state.rep+(choice.rep||0)));
+ state.xp+=choice.xp||0;
+}
+
+function renderScene(){
+ const scene=scenes[state.scene];
+ if(!scene)return;
+
+ updateStats();
+
+ document.getElementById("chapter").textContent=scene.chapter;
+ document.getElementById("sceneTitle").textContent=scene.title;
+ document.getElementById("storyText").textContent=scene.text;
+
+ const choices=document.getElementById("choices");
+ const puzzle=document.getElementById("puzzle");
+ const ending=document.getElementById("ending");
+
+ choices.innerHTML="";
+ puzzle.classList.add("hidden");
+ ending.classList.add("hidden");
+
+ if(scene.puzzle){
+  puzzle.classList.remove("hidden");
+  document.getElementById("answer").value="";
+  document.getElementById("feedback").textContent="";
+  document.getElementById("answer").focus();
+  return;
+ }
+
+ if(scene.choices){
+  scene.choices.forEach(choice=>{
+   const button=document.createElement("button");
+   button.textContent=choice.text;
+   button.onclick=()=>makeChoice(choice);
+   choices.appendChild(button);
+  });
+ }
+
+ if(scene.ending){
+  showEnding(scene.ending);
+ }
+}
+
+function makeChoice(choice){
+ addStats(choice);
+
+ if(choice.ending){
+  state.completed=true;
+  state.ending=choice.ending;
+  saveGame(false);
+  showEnding(choice.ending);
+  return;
+ }
+
+ state.scene=choice.next;
+ saveGame(false);
+ renderScene();
+}
+
+function checkAnswer(){
+ const scene=scenes[state.scene];
+ const answer=document.getElementById("answer").value.trim();
+ const feedback=document.getElementById("feedback");
+
+ if(answer===scene.answer){
+  feedback.textContent="✓ Правильно! Ты нашёл закономерность.";
+  state.iq+=10;
+  state.xp+=20;
+  state.iq=Math.min(100,state.iq);
+  setTimeout(()=>{
+   state.scene=scene.success;
+   saveGame(false);
+   renderScene();
+  },1000);
+ }else{
+  feedback.textContent="✗ Неверно. Подумай ещё: каждое число увеличивается в два раза.";
+  state.iq=Math.max(0,state.iq-2);
+  updateStats();
+  saveGame(false);
+ }
+}
+
+document.getElementById("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter")checkAnswer();
+});
+
+/* КОНЦОВКИ */
+
+function showEnding(type){
+ const endings={
+  genius:{
+   title:"♟ КОНЦОВКА: АБСОЛЮТНЫЙ ГЕНИЙ",
+   text:"Ты победил благодаря интеллекту и точному расчёту. Никто не смог предсказать твои действия. Ты доказал, что настоящий гений всегда на несколько шагов впереди."
+  },
+  leader:{
+   title:"👑 КОНЦОВКА: ЛИДЕР",
+   text:"Ты объединил людей и привёл команду к победе. Твоя сила — не только интеллект, но и умение понимать других."
+  },
+  shadow:{
+   title:"🌑 КОНЦОВКА: ЧЕЛОВЕК В ТЕНИ",
+   text:"Никто не понял, какую игру ты вёл. Ты остался незаметным, но именно твои решения определили исход испытания."
+  }
+ };
+
+ const result=endings[type]||endings.shadow;
+
+ document.getElementById("choices").innerHTML="";
+ document.getElementById("puzzle").classList.add("hidden");
+
+ const ending=document.getElementById("ending");
+ ending.classList.remove("hidden");
+
+ document.getElementById("endingTitle").textContent=result.title;
+ document.getElementById("endingText").textContent=result.text+
+ "\n\nТвой итоговый интеллект: "+state.iq+
+ "\nТвоя репутация: "+state.rep+
+ "\nПолученный опыт: "+state.xp;
+
+ saveGame(false);
+}
+
+function init(){
+ const saved=localStorage.getItem(SAVE_KEY);
+ document.getElementById("continueBtn").disabled=!saved;
+}
+
+init();
+</script>
+
+</body>
+</html>
