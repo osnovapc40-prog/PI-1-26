@@ -31,10 +31,7 @@ body {
     overflow-x: hidden;
 }
 
-button, input, textarea {
-    font-family: inherit;
-}
-
+button, input, textarea { font-family: inherit; }
 button { cursor: pointer; }
 
 body::before {
@@ -189,9 +186,7 @@ nav a:hover { color: var(--light); }
     margin: auto;
 }
 
-section.content {
-    padding: 65px 0;
-}
+section.content { padding: 65px 0; }
 
 .section-title {
     font-size: 30px;
@@ -308,6 +303,10 @@ textarea {
     margin-top: 12px;
 }
 
+.game-card .btn {
+    margin-top: 15px;
+}
+
 .profile-info {
     color: var(--muted);
     line-height: 2;
@@ -333,9 +332,7 @@ textarea {
     object-fit: cover;
 }
 
-.gallery-item span {
-    font-size: 40px;
-}
+.gallery-item span { font-size: 40px; }
 
 .gallery-item button {
     position: absolute;
@@ -412,7 +409,6 @@ footer strong { color: var(--light); }
 
 <header>
     <div class="logo">AYANOKOJI</div>
-
     <nav>
         <a href="#home">Главная</a>
         <a href="#profile">Профиль</a>
@@ -427,7 +423,6 @@ footer strong { color: var(--light); }
 
 <section class="hero" id="home">
     <h1>AYANOKOJI</h1>
-
     <div class="subtitle">BEHIND EVERY MOVE IS A PLAN</div>
 
     <p>
@@ -478,13 +473,11 @@ footer strong { color: var(--light); }
 
     <div class="panel">
         <h3>🔎 Поиск игр</h3>
-
         <input
             id="search"
             placeholder="Например Minecraft..."
             oninput="searchGames()"
         >
-
         <div id="searchResults"></div>
     </div>
 
@@ -536,6 +529,17 @@ footer strong { color: var(--light); }
             <h3>Genshin Impact</h3>
             <p>Открытый фантастический мир и путешествия.</p>
             <span class="tag">RPG</span>
+        </div>
+
+        <!-- AYANOKOJI CHESS -->
+
+        <div class="game-card" data-name="ayanokouji chess шахматы">
+            <button class="favorite" onclick="toggleFavorite('chess',this)">♡</button>
+            <div class="emoji">♟️</div>
+            <h3>AYANOKOJI CHESS</h3>
+            <p>Сразись с искусственным интеллектом. Выбирай сложность и докажи своё мастерство.</p>
+            <span class="tag">STRATEGY</span>
+            <a href="chess/" class="btn">ИГРАТЬ</a>
         </div>
 
     </div>
@@ -643,6 +647,7 @@ footer strong { color: var(--light); }
 </footer>
 
 <script>
+
 /* БЕЗОПАСНОЕ ХРАНЕНИЕ */
 
 function readData(key, fallback) {
@@ -751,7 +756,8 @@ const gameNames = {
     gta: "GTA V",
     dota: "Dota 2",
     valorant: "Valorant",
-    genshin: "Genshin Impact"
+    genshin: "Genshin Impact",
+    chess: "AYANOKOJI CHESS"
 };
 
 function toggleFavorite(id, button) {
@@ -773,8 +779,12 @@ function renderFavorites() {
     const output = document.getElementById("favoritesList");
 
     document.querySelectorAll(".favorite").forEach(button => {
-        const id = button.getAttribute("onclick").match(/'([^']+)'/)[1];
+        const match = button.getAttribute("onclick").match(/'([^']+)'/);
+        if (!match) return;
+
+        const id = match[1];
         const active = favorites.includes(id);
+
         button.textContent = active ? "♥" : "♡";
         button.classList.toggle("active", active);
     });
@@ -912,6 +922,7 @@ function clearMessages() {
 }
 
 renderMessages();
+
 </script>
 
 </body>
